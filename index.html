@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0e7c6b" />
+<title>Manas Updesh — Your Daily Mental Wellness Companion</title>
+<meta name="description" content="Manas Updesh: a private, free daily mental-wellness companion. Track your mood, sleep, energy and stress, journal your thoughts, and see your progress. Your data stays on your device." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f3faf7;
+    --bg-grad-1: #e8f6f1;
+    --bg-grad-2: #eef4fb;
+    --surface: #ffffff;
+    --surface-2: #f1f7f5;
+    --border: #e1ece8;
+    --text: #1e2b2a;
+    --text-dim: #5a6b69;
+    --text-faint: #8a9a98;
+    --brand: #0e7c6b;
+    --brand-2: #14a085;
+    --brand-soft: #0e7c6b14;
+    --accent: #f0a04b;
+    --danger: #e2574c;
+    --danger-soft: #e2574c12;
+    --shadow: 0 10px 30px -12px rgba(14,124,107,0.22);
+    --shadow-lg: 0 20px 50px -18px rgba(14,124,107,0.28);
+    --radius: 20px;
+  }
+  [data-theme="dark"] {
+    --bg: #0d1513;
+    --bg-grad-1: #10201c;
+    --bg-grad-2: #0e1820;
+    --surface: #15211e;
+    --surface-2: #1b2926;
+    --border: #243530;
+    --text: #e9f2ef;
+    --text-dim: #9fb3ae;
+    --text-faint: #6f827e;
+    --brand: #2fbfa3;
+    --brand-2: #27a98f;
+    --brand-soft: #2fbfa31a;
+    --shadow: 0 10px 30px -12px rgba(0,0,0,0.5);
+    --shadow-lg: 0 20px 50px -18px rgba(0,0,0,0.6);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: linear-gradient(160deg, var(--bg-grad-1), var(--bg) 40%, var(--bg-grad-2));
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: 84px;
+  }
+  h1,h2,h3,.h { font-family: 'Poppins', sans-serif; letter-spacing: -0.01em; }
+  .app { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* top bar */
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding: 18px 4px 8px; }
+  .logo { display:flex; align-items:center; gap:10px; font-family:'Poppins'; font-weight:700; font-size:1.15rem; color:var(--brand); }
+  .logo .mark { width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); display:grid; place-items:center; color:#fff; font-size:1.1rem; box-shadow:var(--shadow); }
+  .topbar-actions { display:flex; gap:8px; }
+  .icon-btn { width:40px; height:40px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:1.05rem; cursor:pointer; display:grid; place-items:center; transition:.2s; }
+  .icon-btn:hover { border-color:var(--brand); transform:translateY(-1px); }
+
+  /* views */
+  .view { display:none; animation: fade .35s ease; padding-top: 8px; }
+  .view.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); margin-bottom:16px; }
+  .card.flush { padding:0; overflow:hidden; }
+
+  .greeting { font-family:'Poppins'; font-size:1.5rem; font-weight:700; margin-bottom:2px; }
+  .subtle { color:var(--text-dim); font-size:.95rem; }
+  .faint { color:var(--text-faint); font-size:.85rem; }
+
+  /* hero check-in card */
+  .hero-card { background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; border:none; position:relative; overflow:hidden; }
+  .hero-card::after { content:""; position:absolute; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.12); top:-70px; right:-50px; }
+  .hero-card h2 { font-size:1.25rem; margin-bottom:6px; }
+  .hero-card p { opacity:.92; font-size:.95rem; margin-bottom:16px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:14px; padding:13px 22px; font-family:'Nunito'; font-weight:800; font-size:1rem; cursor:pointer; transition:.2s; text-decoration:none; }
+  .btn-light { background:#fff; color:var(--brand); box-shadow:0 8px 18px -8px rgba(0,0,0,.3); }
+  .btn-light:hover { transform:translateY(-2px); }
+  .btn-brand { background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; box-shadow:var(--shadow); width:100%; }
+  .btn-brand:hover { transform:translateY(-2px); filter:brightness(1.05); }
+  .btn-ghost { background:var(--surface-2); color:var(--text); width:100%; }
+  .btn-ghost:hover { border-color:var(--brand); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+  /* streak + stats row */
+  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px 10px; text-align:center; box-shadow:var(--shadow); }
+  .stat .big { font-family:'Poppins'; font-size:1.5rem; font-weight:700; color:var(--brand); }
+  .stat .lbl { font-size:.72rem; color:var(--text-faint); margin-top:2px; }
+
+  .section-title { font-family:'Poppins'; font-weight:600; font-size:1.05rem; margin:22px 4px 12px; display:flex; align-items:center; justify-content:space-between; }
+
+  /* affirmation */
+  .affirm { font-style:italic; color:var(--text-dim); text-align:center; padding:6px 0; }
+
+  .support-card { text-align:center; border:1px solid var(--border); background:linear-gradient(160deg,var(--surface),var(--brand-soft)); }
+  .support-card .support-ic { font-size:2rem; }
+  .support-card h3 { font-size:1.1rem; margin:8px 0 6px; }
+  .support-card p { margin-bottom:16px; }
+
+  .upi-box { display:flex; align-items:center; gap:8px; justify-content:center; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .upi-box span { font-weight:700; font-size:.92rem; word-break:break-all; }
+
+  /* mini chart */
+  .spark { display:flex; align-items:flex-end; gap:6px; height:90px; padding-top:8px; }
+  .spark .bar { flex:1; background:linear-gradient(var(--brand-2),var(--brand)); border-radius:6px 6px 0 0; min-height:6px; transition:height .5s ease; position:relative; }
+  .spark .bar span { position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-size:.62rem; color:var(--text-faint); }
+
+  /* check-in sliders */
+  .q { margin-bottom:22px; }
+  .q .qhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .q .qtitle { font-weight:700; font-size:1.02rem; }
+  .q .qval { font-size:1.6rem; }
+  .opts { display:flex; gap:8px; }
+  .opt { flex:1; aspect-ratio:1; border:2px solid var(--border); background:var(--surface-2); border-radius:14px; font-size:1.5rem; cursor:pointer; transition:.18s; display:grid; place-items:center; }
+  .opt:hover { transform:translateY(-2px); }
+  .opt.sel { border-color:var(--brand); background:var(--brand-soft); transform:translateY(-2px) scale(1.04); }
+  .scale-lbl { display:flex; justify-content:space-between; font-size:.72rem; color:var(--text-faint); margin-top:6px; }
+
+  textarea { width:100%; border:1px solid var(--border); border-radius:14px; background:var(--surface-2); color:var(--text); font-family:'Nunito'; font-size:1rem; padding:14px; resize:vertical; min-height:120px; outline:none; transition:.2s; }
+  textarea:focus { border-color:var(--brand); background:var(--surface); }
+
+  /* result */
+  .result-score { text-align:center; padding:10px 0; }
+  .ring { width:140px; height:140px; margin:0 auto 10px; }
+  .result-msg { text-align:center; color:var(--text-dim); margin:8px 0 4px; }
+
+  /* journal entries */
+  .entry { border-left:3px solid var(--brand); padding:4px 0 4px 14px; margin-bottom:16px; }
+  .entry .edate { font-size:.78rem; color:var(--text-faint); margin-bottom:4px; }
+  .entry .etext { white-space:pre-wrap; color:var(--text); font-size:.95rem; }
+  .empty { text-align:center; color:var(--text-faint); padding:30px 10px; }
+  .empty .em { font-size:2.4rem; display:block; margin-bottom:8px; }
+
+  /* crisis */
+  .crisis { background:var(--danger-soft); border:1px solid var(--danger); border-radius:16px; padding:16px; margin-top:14px; }
+  .crisis h4 { color:var(--danger); font-family:'Poppins'; margin-bottom:6px; }
+  .crisis p { font-size:.9rem; color:var(--text-dim); margin-bottom:10px; }
+  .help-line { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; text-decoration:none; color:var(--text); font-weight:700; }
+  .help-line small { display:block; color:var(--text-faint); font-weight:400; font-size:.78rem; }
+  .help-line .num { margin-left:auto; color:var(--brand); font-weight:800; }
+
+  /* settings */
+  .set-row { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); }
+  .set-row:last-child { border-bottom:none; }
+  .set-row .label { font-weight:700; }
+  .set-row .label small { display:block; color:var(--text-faint); font-weight:400; font-size:.8rem; }
+  input[type=text] { border:1px solid var(--border); border-radius:12px; background:var(--surface-2); color:var(--text); padding:10px 12px; font-family:'Nunito'; font-size:.95rem; outline:none; width:150px; text-align:right; }
+  input[type=text]:focus { border-color:var(--brand); }
+  .seg { display:flex; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .seg button { border:none; background:transparent; padding:8px 14px; font-family:'Nunito'; font-weight:700; color:var(--text-dim); cursor:pointer; font-size:.9rem; }
+  .seg button.on { background:var(--brand); color:#fff; }
+  .danger-txt { color:var(--danger); }
+  .disclaimer { font-size:.8rem; color:var(--text-faint); line-height:1.5; margin-top:8px; }
+
+  /* bottom nav */
+  nav.tabbar {
+    position:fixed; bottom:0; left:0; right:0; z-index:40;
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter:blur(14px);
+    border-top:1px solid var(--border);
+    display:flex; justify-content:space-around;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    max-width:560px; margin:0 auto;
+  }
+  .tab { flex:1; background:none; border:none; cursor:pointer; padding:6px 0; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--text-faint); font-family:'Nunito'; font-weight:700; font-size:.68rem; transition:.2s; }
+  .tab .ti { font-size:1.3rem; line-height:1; }
+  .tab.active { color:var(--brand); }
+  .tab.checkin-tab .ti { background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; width:46px; height:46px; border-radius:16px; display:grid; place-items:center; margin-top:-18px; box-shadow:var(--shadow-lg); font-size:1.5rem; }
+
+  /* toast */
+  #toast { position:fixed; left:50%; bottom:100px; transform:translate(-50%,20px); background:var(--brand); color:#fff; padding:12px 20px; border-radius:14px; font-weight:700; font-size:.9rem; box-shadow:var(--shadow-lg); opacity:0; pointer-events:none; transition:.3s; z-index:100; max-width:90%; text-align:center; }
+  #toast.show { opacity:1; transform:translate(-50%,0); }
+
+  /* modal */
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:90; display:none; align-items:flex-end; justify-content:center; }
+  .modal-bg.show { display:flex; }
+  .modal { background:var(--surface); border-radius:24px 24px 0 0; padding:24px; width:100%; max-width:560px; animation:slideup .3s ease; }
+  @keyframes slideup { from{transform:translateY(100%)} to{transform:none} }
+  .modal h3 { font-family:'Poppins'; margin-bottom:12px; }
+
+  a.link { color:var(--brand); font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body data-theme="light">
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo"><span class="mark">🌱</span> Manas Updesh</div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="sosBtn" title="Need help now?" aria-label="Crisis help">🆘</button>
+      <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="greeting" id="greeting">Hello 👋</div>
+    <div class="subtle" id="todayDate"></div>
+
+    <div class="card hero-card" id="checkinPrompt" style="margin-top:16px;">
+      <h2 id="heroTitle">How are you feeling today?</h2>
+      <p id="heroSub">A 30-second check-in helps you understand your patterns over time.</p>
+      <button class="btn btn-light" data-go="checkin">Start daily check-in →</button>
+    </div>
+
+    <div class="row" style="margin-top:4px;">
+      <div class="stat"><div class="big" id="stStreak">0</div><div class="lbl" data-i18n="streak">Day streak 🔥</div></div>
+      <div class="stat"><div class="big" id="stTotal">0</div><div class="lbl" data-i18n="checkins">Check-ins</div></div>
+      <div class="stat"><div class="big" id="stAvg">–</div><div class="lbl" data-i18n="avgmood">Avg mood</div></div>
+    </div>
+
+    <div class="section-title"><span data-i18n="last7">Last 7 days</span></div>
+    <div class="card">
+      <div class="spark" id="spark"></div>
+      <div class="faint" style="text-align:center;margin-top:24px" id="sparkEmpty"></div>
+    </div>
+
+    <div class="card">
+      <div class="affirm" id="affirmation">“You are doing better than you think.”</div>
+    </div>
+
+    <div class="card support-card">
+      <div class="support-ic">💚</div>
+      <h3 class="h" id="supportTitle" data-i18n="supportTitle">Help keep Manas Updesh free</h3>
+      <p class="subtle" id="supportText" data-i18n="supportText">Manas Updesh is free for everyone and always will be. If it has helped you, a small donation keeps it running and supports mental wellness for others.</p>
+      <button class="btn btn-brand" id="donateBtn" data-i18n="donate">Donate for mental health</button>
+    </div>
+  </section>
+
+  <!-- ============ CHECK-IN ============ -->
+  <section class="view" id="view-checkin">
+    <div class="greeting" data-i18n="dailycheckin">Daily check-in</div>
+    <div class="subtle" data-i18n="tapchoose">Tap the option that fits best.</div>
+
+    <div class="card" style="margin-top:16px;" id="checkinForm"></div>
+
+    <label class="subtle" style="display:block;margin:0 4px 8px" data-i18n="anote">Anything on your mind? (optional)</label>
+    <textarea id="ciNote" placeholder="Write a few words…"></textarea>
+    <div style="height:14px"></div>
+    <button class="btn btn-brand" id="saveCheckin" data-i18n="savecheckin">Save check-in</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" data-go="home" data-i18n="cancel">Cancel</button>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="view" id="view-result">
+    <div class="card" style="margin-top:16px;text-align:center;">
+      <div class="result-score">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="12"/>
+          <circle id="ringFg" cx="60" cy="60" r="52" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--brand-2)"/></linearGradient></defs>
+          <text id="ringTxt" x="60" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="var(--text)" font-family="Poppins">–</text>
+          <text x="60" y="78" text-anchor="middle" font-size="10" fill="var(--text-faint)" font-family="Nunito" data-i18n="wellness">wellness</text>
+        </svg>
+      </div>
+      <h2 class="h" id="resultTitle">Saved 🌿</h2>
+      <p class="result-msg" id="resultMsg"></p>
+      <div id="resultCrisis"></div>
+    </div>
+    <button class="btn btn-brand" data-go="home" data-i18n="backhome">Back to home</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" data-go="journal" data-i18n="writejournal">Write in journal</button>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="view" id="view-journal">
+    <div class="greeting" data-i18n="journal">Journal</div>
+    <div class="subtle" data-i18n="journalsub">A private space for your thoughts.</div>
+    <div class="card" style="margin-top:16px;">
+      <textarea id="jText" placeholder="What happened today? How did it make you feel?"></textarea>
+      <div style="height:12px"></div>
+      <button class="btn btn-brand" id="saveJournal" data-i18n="saveentry">Save entry</button>
+    </div>
+    <div class="section-title"><span data-i18n="pastentries">Past entries</span></div>
+    <div id="journalList"></div>
+  </section>
+
+  <!-- ============ INSIGHTS ============ -->
+  <section class="view" id="view-insights">
+    <div class="greeting" data-i18n="insights">Insights</div>
+    <div class="subtle" data-i18n="insightssub">Your patterns over time.</div>
+    <div id="insightsBody" style="margin-top:16px;"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <div class="greeting" data-i18n="settings">Settings</div>
+    <div class="card" style="margin-top:16px;">
+      <div class="set-row">
+        <div class="label" data-i18n="yourname">Your name<small data-i18n="namehint">Used for your greeting</small></div>
+        <input type="text" id="setName" placeholder="Friend" />
+      </div>
+      <div class="set-row">
+        <div class="label" data-i18n="language">Language</div>
+        <div class="seg" id="langSeg">
+          <button data-lang="en" class="on">EN</button>
+          <button data-lang="hi">हिं</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="label" data-i18n="theme">Theme</div>
+        <div class="seg" id="themeSeg">
+          <button data-theme-set="light" class="on" data-i18n="light">Light</button>
+          <button data-theme-set="dark" data-i18n="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="set-row">
+        <div class="label" data-i18n="exportd">Export my data<small data-i18n="exporthint">Download a backup file</small></div>
+        <button class="icon-btn" id="exportBtn">⬇️</button>
+      </div>
+      <div class="set-row">
+        <div class="label" data-i18n="importd">Import data<small data-i18n="importhint">Restore from a backup</small></div>
+        <button class="icon-btn" id="importBtn">⬆️</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none" />
+      </div>
+      <div class="set-row">
+        <div class="label danger-txt" data-i18n="deleted">Delete all data<small data-i18n="deletehint">This cannot be undone</small></div>
+        <button class="icon-btn" id="deleteBtn">🗑️</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="h" style="font-size:1rem;margin-bottom:8px" data-i18n="about">About & privacy</h3>
+      <p class="disclaimer" id="aboutText"></p>
+    </div>
+  </section>
+</div>
+
+<!-- bottom nav -->
+<nav class="tabbar">
+  <button class="tab active" data-go="home"><span class="ti">🏠</span><span data-i18n="home">Home</span></button>
+  <button class="tab" data-go="journal"><span class="ti">📔</span><span data-i18n="journal">Journal</span></button>
+  <button class="tab checkin-tab" data-go="checkin"><span class="ti">＋</span><span data-i18n="checkin">Check-in</span></button>
+  <button class="tab" data-go="insights"><span class="ti">📈</span><span data-i18n="insights">Insights</span></button>
+  <button class="tab" data-go="settings"><span class="ti">⚙️</span><span data-i18n="settings">Settings</span></button>
+</nav>
+
+<div id="toast"></div>
+
+<!-- crisis modal -->
+<div class="modal-bg" id="sosModal">
+  <div class="modal">
+    <h3 data-i18n="needhelp">You're not alone 💚</h3>
+    <p class="subtle" data-i18n="helpintro" style="margin-bottom:14px">If you're in distress or thinking about harming yourself, please reach out now. Free, confidential help is available 24/7 in India.</p>
+    <a class="help-line" href="tel:14416">📞 Tele-MANAS<small data-i18n="govt">Govt. of India mental health helpline</small><span class="num">14416</span></a>
+    <a class="help-line" href="tel:18005990019">📞 KIRAN<small data-i18n="kiran">National 24/7 helpline</small><span class="num">1800-599-0019</span></a>
+    <a class="help-line" href="tel:9152987821">📞 iCall<small>Mon–Sat, 8am–10pm</small><span class="num">9152987821</span></a>
+    <div style="height:8px"></div>
+    <button class="btn btn-ghost" id="closeSos" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<!-- donate modal -->
+<div class="modal-bg" id="donateModal">
+  <div class="modal" style="text-align:center">
+    <h3 data-i18n="supportTitle">Help keep Manas Updesh free</h3>
+    <p class="subtle" data-i18n="donateScan" style="margin-bottom:16px">Scan the QR with any UPI app, or copy the UPI ID below to donate.</p>
+    <img id="donateQR" alt="UPI QR code" width="200" height="200" style="border-radius:14px;background:#fff;padding:8px;display:block;margin:0 auto 16px" />
+    <div class="upi-box">
+      <span id="upiIdText"></span>
+      <button class="icon-btn" id="copyUpi" title="Copy">📋</button>
+    </div>
+    <div style="height:14px"></div>
+    <button class="btn btn-brand" id="openUpiApp" style="display:none" data-i18n="openUpi">Open UPI app</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" id="closeDonate" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ---------- storage ----------
+  // ---------- donation link ----------
+  // Paste your UPI link / Razorpay / Ko-fi URL between the quotes to activate the donate button.
+  // Examples:
+  //   UPI:      "upi://pay?pa=yourname@oksbi&pn=Manas%20Updesh&cu=INR"
+  //   Razorpay: "https://rzp.io/l/your-page"
+  //   Ko-fi:    "https://ko-fi.com/yourname"
+  const UPI_ID = "shubhamsrivastav.904-1@okhdfcbank";
+  const DONATE_URL = "upi://pay?pa=" + UPI_ID + "&pn=Manas%20Updesh&cu=INR";
+  const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  const KEY = 'manas_updesh_v1';
+  const todayStr = () => new Date().toISOString().slice(0,10);
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+  let db = load();
+  db.entries = db.entries || {};   // {date: {mood,sleep,energy,stress,note}}
+  db.journal = db.journal || [];   // [{id,date,text}]
+  db.settings = db.settings || { name:'', lang:'en', theme:'light' };
+
+  // ---------- i18n ----------
+  const I = {
+    en: {
+      streak:"Day streak 🔥", checkins:"Check-ins", avgmood:"Avg mood", last7:"Last 7 days",
+      dailycheckin:"Daily check-in", tapchoose:"Tap the option that fits best.",
+      anote:"Anything on your mind? (optional)", savecheckin:"Save check-in", cancel:"Cancel",
+      wellness:"wellness", backhome:"Back to home", writejournal:"Write in journal",
+      journal:"Journal", journalsub:"A private space for your thoughts.", saveentry:"Save entry",
+      pastentries:"Past entries", insights:"Insights", insightssub:"Your patterns over time.",
+      settings:"Settings", yourname:"Your name", namehint:"Used for your greeting", language:"Language",
+      theme:"Theme", light:"Light", dark:"Dark", exportd:"Export my data", exporthint:"Download a backup file",
+      importd:"Import data", importhint:"Restore from a backup", deleted:"Delete all data", deletehint:"This cannot be undone",
+      about:"About & privacy", home:"Home", checkin:"Check-in", needhelp:"You're not alone 💚",
+      helpintro:"If you're in distress or thinking about harming yourself, please reach out now. Free, confidential help is available 24/7 in India.",
+      govt:"Govt. of India mental health helpline", kiran:"National 24/7 helpline", close:"Close",
+      qmood:"Mood", qsleep:"Sleep", qenergy:"Energy", qstress:"Calm",
+      moodlo:"Very low", moodhi:"Great", sleeplo:"Poor", sleephi:"Great",
+      energylo:"Drained", energyhi:"Energized", stresslo:"Stressed", stresshi:"Relaxed",
+      saved:"Saved 🌿", journaled:"Entry saved 💚", pickone:"Please answer all four to save.",
+      nodata:"No check-ins yet. Your trend will appear here.", noentries:"No journal entries yet.",
+      greetMorning:"Good morning", greetAfternoon:"Good afternoon", greetEvening:"Good evening",
+      already:"You've checked in today ✓", alreadySub:"Come back tomorrow, or update today's entry below.",
+      deleteConfirm:"Delete ALL your data permanently? This cannot be undone.",
+      imported:"Data imported ✓", exported:"Backup downloaded ✓",
+      aboutText:"Manas Updesh is a private wellness companion. All your data is stored only on this device, in your browser — it is never sent to any server. Clearing your browser data will erase it, so use Export for backups. This app is a self-help tool and is NOT a substitute for professional medical advice, diagnosis, or treatment. If you are struggling, please consult a qualified mental-health professional.",
+      donate:"Donate for mental health",
+      donateScan:"Scan the QR with any UPI app, or copy the UPI ID below to donate.",
+      openUpi:"Open UPI app",
+      copied:"UPI ID copied 💚",
+      supportTitle:"Help keep Manas Updesh free",
+      supportText:"Manas Updesh is free for everyone and always will be. If it has helped you, a small donation keeps it running and supports mental wellness for others.",
+      msgGreat:"You're in a good place today. Keep nurturing what's working 🌟",
+      msgOk:"A balanced day. Small steps count — be kind to yourself 🌿",
+      msgLow:"Today feels heavy. That's okay. Rest, breathe, and reach out to someone you trust 💚",
+      msgVeryLow:"You're going through a tough time. Please be gentle with yourself — and consider talking to someone. Help is always available.",
+      writejournalcta:"Write in journal", avg:"Average", best:"Best day", entriesCount:"entries"
+    },
+    hi: {
+      streak:"दिन की लय 🔥", checkins:"चेक-इन", avgmood:"औसत मूड", last7:"पिछले 7 दिन",
+      dailycheckin:"दैनिक चेक-इन", tapchoose:"जो सबसे सही लगे उसे चुनें।",
+      anote:"मन में कुछ है? (वैकल्पिक)", savecheckin:"चेक-इन सहेजें", cancel:"रद्द करें",
+      wellness:"कल्याण", backhome:"होम पर जाएँ", writejournal:"डायरी लिखें",
+      journal:"डायरी", journalsub:"आपके विचारों के लिए एक निजी जगह।", saveentry:"प्रविष्टि सहेजें",
+      pastentries:"पिछली प्रविष्टियाँ", insights:"विश्लेषण", insightssub:"समय के साथ आपके पैटर्न।",
+      settings:"सेटिंग्स", yourname:"आपका नाम", namehint:"अभिवादन के लिए", language:"भाषा",
+      theme:"थीम", light:"लाइट", dark:"डार्क", exportd:"डेटा निर्यात करें", exporthint:"बैकअप फ़ाइल डाउनलोड करें",
+      importd:"डेटा आयात करें", importhint:"बैकअप से पुनर्स्थापित करें", deleted:"सारा डेटा हटाएँ", deletehint:"यह वापस नहीं होगा",
+      about:"परिचय और गोपनीयता", home:"होम", checkin:"चेक-इन", needhelp:"आप अकेले नहीं हैं 💚",
+      helpintro:"यदि आप परेशानी में हैं या स्वयं को नुकसान पहुँचाने का विचार आ रहा है, तो कृपया अभी संपर्क करें। भारत में 24/7 निःशुल्क, गोपनीय सहायता उपलब्ध है।",
+      govt:"भारत सरकार मानसिक स्वास्थ्य हेल्पलाइन", kiran:"राष्ट्रीय 24/7 हेल्पलाइन", close:"बंद करें",
+      qmood:"मूड", qsleep:"नींद", qenergy:"ऊर्जा", qstress:"शांति",
+      moodlo:"बहुत कम", moodhi:"बढ़िया", sleeplo:"खराब", sleephi:"बढ़िया",
+      energylo:"थका हुआ", energyhi:"ऊर्जावान", stresslo:"तनाव", stresshi:"शांत",
+      saved:"सहेजा गया 🌿", journaled:"प्रविष्टि सहेजी गई 💚", pickone:"सहेजने के लिए चारों उत्तर दें।",
+      nodata:"अभी कोई चेक-इन नहीं। आपका रुझान यहाँ दिखेगा।", noentries:"अभी कोई डायरी प्रविष्टि नहीं।",
+      greetMorning:"सुप्रभात", greetAfternoon:"नमस्कार", greetEvening:"शुभ संध्या",
+      already:"आपने आज चेक-इन कर लिया है ✓", alreadySub:"कल फिर आएँ, या नीचे आज की प्रविष्टि अपडेट करें।",
+      deleteConfirm:"सारा डेटा स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
+      imported:"डेटा आयात हुआ ✓", exported:"बैकअप डाउनलोड हुआ ✓",
+      aboutText:"मानस उपदेश एक निजी कल्याण साथी है। आपका सारा डेटा केवल इसी डिवाइस पर, आपके ब्राउज़र में संग्रहीत होता है — यह कभी किसी सर्वर पर नहीं भेजा जाता। ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा, इसलिए बैकअप के लिए निर्यात का उपयोग करें। यह ऐप एक स्व-सहायता उपकरण है और पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है। यदि आप संघर्ष कर रहे हैं, तो कृपया योग्य मानसिक-स्वास्थ्य विशेषज्ञ से परामर्श करें।",
+      donate:"मानसिक स्वास्थ्य के लिए दान करें",
+      donateScan:"किसी भी UPI ऐप से QR स्कैन करें, या नीचे दी गई UPI आईडी कॉपी करके दान करें।",
+      openUpi:"UPI ऐप खोलें",
+      copied:"UPI आईडी कॉपी हो गई 💚",
+      supportTitle:"मानस उपदेश को निःशुल्क बनाए रखने में मदद करें",
+      supportText:"मानस उपदेश सभी के लिए निःशुल्क है और हमेशा रहेगा। यदि इसने आपकी मदद की है, तो एक छोटा सा दान इसे चालू रखता है और दूसरों के मानसिक कल्याण में सहायता करता है।",
+      msgGreat:"आज आप अच्छी स्थिति में हैं। जो काम कर रहा है उसे बनाए रखें 🌟",
+      msgOk:"एक संतुलित दिन। छोटे कदम मायने रखते हैं — स्वयं पर दयालु रहें 🌿",
+      msgLow:"आज दिन भारी लग रहा है। यह ठीक है। आराम करें, साँस लें, और किसी विश्वसनीय व्यक्ति से बात करें 💚",
+      msgVeryLow:"आप कठिन समय से गुज़र रहे हैं। कृपया स्वयं के प्रति कोमल रहें — और किसी से बात करने पर विचार करें। सहायता हमेशा उपलब्ध है।",
+      avg:"औसत", best:"सर्वश्रेष्ठ दिन", entriesCount:"प्रविष्टियाँ"
+    }
+  };
+  let L = db.settings.lang || 'en';
+  const t = k => (I[L] && I[L][k]) || I.en[k] || k;
+
+  function applyI18n(){
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k = el.getAttribute('data-i18n');
+      if (I[L] && I[L][k]) el.textContent = I[L][k];
+    });
+    document.getElementById('aboutText').textContent = t('aboutText');
+    document.documentElement.lang = L;
+  }
+
+  // ---------- check-in config ----------
+  const FACES = ['😣','😕','😐','🙂','😄'];
+  const METRICS = [
+    { key:'mood',   icon:'💚', lo:'moodlo',   hi:'moodhi' },
+    { key:'sleep',  icon:'😴', lo:'sleeplo',  hi:'sleephi' },
+    { key:'energy', icon:'⚡', lo:'energylo', hi:'energyhi' },
+    { key:'stress', icon:'🧘', lo:'stresslo', hi:'stresshi' }
+  ];
+  let draft = { mood:0, sleep:0, energy:0, stress:0 };
+
+  function renderCheckin(){
+    const existing = db.entries[todayStr()];
+    if (existing) draft = { mood:existing.mood, sleep:existing.sleep, energy:existing.energy, stress:existing.stress };
+    else draft = { mood:0, sleep:0, energy:0, stress:0 };
+    document.getElementById('ciNote').value = existing ? (existing.note||'') : '';
+    const wrap = document.getElementById('checkinForm');
+    wrap.innerHTML = METRICS.map(m=>`
+      <div class="q" data-metric="${m.key}">
+        <div class="qhead"><span class="qtitle">${m.icon} ${t('q'+m.key)}</span><span class="qval" id="val-${m.key}">${draft[m.key]?FACES[draft[m.key]-1]:'·'}</span></div>
+        <div class="opts">${[1,2,3,4,5].map(n=>`<button class="opt ${draft[m.key]===n?'sel':''}" data-val="${n}">${FACES[n-1]}</button>`).join('')}</div>
+        <div class="scale-lbl"><span>${t(m.lo)}</span><span>${t(m.hi)}</span></div>
+      </div>`).join('');
+    wrap.querySelectorAll('.q').forEach(q=>{
+      const key = q.getAttribute('data-metric');
+      q.querySelectorAll('.opt').forEach(o=>{
+        o.addEventListener('click',()=>{
+          const v = +o.getAttribute('data-val');
+          draft[key]=v;
+          q.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+          o.classList.add('sel');
+          document.getElementById('val-'+key).textContent = FACES[v-1];
+        });
+      });
+    });
+  }
+
+  function saveCheckin(){
+    if (!draft.mood || !draft.sleep || !draft.energy || !draft.stress){ toast(t('pickone')); return; }
+    const note = document.getElementById('ciNote').value.trim();
+    db.entries[todayStr()] = { ...draft, note, ts: Date.now() };
+    save(db);
+    showResult(db.entries[todayStr()]);
+    go('result');
+  }
+
+  function score(e){ // 0-100 wellness (stress already framed as calm = higher better)
+    return Math.round(((e.mood + e.sleep + e.energy + e.stress) / 20) * 100);
+  }
+
+  function showResult(e){
+    const s = score(e);
+    const circ = 327;
+    const ring = document.getElementById('ringFg');
+    ring.style.transition='none'; ring.setAttribute('stroke-dashoffset', circ);
+    setTimeout(()=>{ ring.style.transition='stroke-dashoffset 1s ease'; ring.setAttribute('stroke-dashoffset', circ - circ*(s/100)); },50);
+    document.getElementById('ringTxt').textContent = s;
+    document.getElementById('resultTitle').textContent = t('saved');
+    let msg, crisis=false;
+    if (e.mood>=4 && s>=70) msg=t('msgGreat');
+    else if (s>=50) msg=t('msgOk');
+    else if (e.mood<=1) { msg=t('msgVeryLow'); crisis=true; }
+    else { msg=t('msgLow'); crisis = e.mood<=2; }
+    document.getElementById('resultMsg').textContent = msg;
+    document.getElementById('resultCrisis').innerHTML = crisis ? crisisCard() : '';
+  }
+
+  function crisisCard(){
+    return `<div class="crisis">
+      <h4>${t('needhelp')}</h4>
+      <p>${t('helpintro')}</p>
+      <a class="help-line" href="tel:14416">📞 Tele-MANAS<span class="num">14416</span></a>
+      <a class="help-line" href="tel:18005990019">📞 KIRAN<span class="num">1800-599-0019</span></a>
+    </div>`;
+  }
+
+  // ---------- home ----------
+  function computeStreak(){
+    let streak=0; const d=new Date();
+    // allow today missing without breaking streak (count back from today or yesterday)
+    if (!db.entries[todayStr()]) d.setDate(d.getDate()-1);
+    while(true){ const k=d.toISOString().slice(0,10); if(db.entries[k]){streak++; d.setDate(d.getDate()-1);} else break; }
+    return streak;
+  }
+
+  function renderHome(){
+    const s = db.settings;
+    const hr = new Date().getHours();
+    const greet = hr<12 ? t('greetMorning') : hr<17 ? t('greetAfternoon') : t('greetEvening');
+    document.getElementById('greeting').textContent = `${greet}${s.name?', '+s.name:''} 👋`;
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString(L==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'long'});
+
+    const dates = Object.keys(db.entries).sort();
+    document.getElementById('stStreak').textContent = computeStreak();
+    document.getElementById('stTotal').textContent = dates.length;
+    if (dates.length){
+      const avgMood = dates.reduce((a,k)=>a+db.entries[k].mood,0)/dates.length;
+      document.getElementById('stAvg').textContent = FACES[Math.max(0,Math.round(avgMood)-1)];
+    } else document.getElementById('stAvg').textContent='–';
+
+    // today prompt
+    const done = !!db.entries[todayStr()];
+    document.getElementById('heroTitle').textContent = done ? t('already') : (L==='hi'?'आज आप कैसा महसूस कर रहे हैं?':'How are you feeling today?');
+    document.getElementById('heroSub').textContent = done ? t('alreadySub') : (L==='hi'?'30 सेकंड का चेक-इन समय के साथ आपके पैटर्न समझने में मदद करता है।':'A 30-second check-in helps you understand your patterns over time.');
+
+    // spark last 7
+    const spark=document.getElementById('spark'); const emptyEl=document.getElementById('sparkEmpty');
+    spark.innerHTML='';
+    const last7=[]; const dd=new Date();
+    for(let i=6;i>=0;i--){ const x=new Date(dd); x.setDate(dd.getDate()-i); last7.push(x.toISOString().slice(0,10)); }
+    const has = last7.some(k=>db.entries[k]);
+    if(!has){ spark.style.display='none'; emptyEl.textContent=t('nodata'); }
+    else {
+      spark.style.display='flex'; emptyEl.textContent='';
+      last7.forEach(k=>{
+        const e=db.entries[k]; const v=e?score(e):0;
+        const bar=document.createElement('div'); bar.className='bar';
+        bar.style.height=(v? Math.max(8,v):4)+'%'; if(!e) bar.style.opacity='.25';
+        const lbl=document.createElement('span'); lbl.textContent=new Date(k).toLocaleDateString(L==='hi'?'hi-IN':'en-IN',{weekday:'short'}).slice(0,2);
+        bar.appendChild(lbl); spark.appendChild(bar);
+      });
+    }
+
+    const affirms = L==='hi'
+      ? ['“आप जितना सोचते हैं उससे बेहतर कर रहे हैं।”','“एक समय में एक साँस।”','“आपकी भावनाएँ मान्य हैं।”','“आज के लिए, बस इतना काफ़ी है।”','“स्वयं के प्रति कोमल रहें।”']
+      : ['“You are doing better than you think.”','“One breath at a time.”','“Your feelings are valid.”','“For today, this is enough.”','“Be gentle with yourself.”','“Progress, not perfection.”'];
+    document.getElementById('affirmation').textContent = affirms[new Date().getDate() % affirms.length];
+  }
+
+  // ---------- journal ----------
+  function renderJournal(){
+    const list=document.getElementById('journalList');
+    if(!db.journal.length){ list.innerHTML=`<div class="empty"><span class="em">📔</span>${t('noentries')}</div>`; return; }
+    list.innerHTML = db.journal.slice().reverse().map(j=>`
+      <div class="entry">
+        <div class="edate">${new Date(j.date).toLocaleDateString(L==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>
+        <div class="etext"></div>
+      </div>`).join('');
+    // safe text insert
+    const nodes=list.querySelectorAll('.etext'); const arr=db.journal.slice().reverse();
+    nodes.forEach((n,i)=> n.textContent=arr[i].text);
+  }
+  function saveJournal(){
+    const ta=document.getElementById('jText'); const txt=ta.value.trim();
+    if(!txt) return;
+    db.journal.push({ id:Date.now(), date:Date.now(), text:txt });
+    save(db); ta.value=''; renderJournal(); toast(t('journaled'));
+  }
+
+  // ---------- insights ----------
+  function renderInsights(){
+    const body=document.getElementById('insightsBody');
+    const dates=Object.keys(db.entries).sort();
+    if(!dates.length){ body.innerHTML=`<div class="card"><div class="empty"><span class="em">📈</span>${t('nodata')}</div></div>`; return; }
+    const metrics=[['mood','💚',t('qmood')],['sleep','😴',t('qsleep')],['energy','⚡',t('qenergy')],['stress','🧘',t('qstress')]];
+    let html='';
+    // averages card
+    html+='<div class="card"><div class="row">';
+    metrics.forEach(([k,ic,nm])=>{
+      const avg=(dates.reduce((a,d)=>a+db.entries[d][k],0)/dates.length);
+      html+=`<div style="text-align:center"><div style="font-size:1.5rem">${ic}</div><div style="font-family:Poppins;font-weight:700;color:var(--brand);font-size:1.2rem">${avg.toFixed(1)}</div><div class="faint">${nm}</div></div>`;
+    });
+    html+='</div></div>';
+    // wellness over time (last 14)
+    const recent=dates.slice(-14);
+    html+='<div class="section-title"><span>'+ (L==='hi'?'कल्याण रुझान':'Wellness trend') +'</span></div><div class="card"><div class="spark" style="height:120px">';
+    html+=recent.map(d=>{ const v=score(db.entries[d]); return `<div class="bar" style="height:${Math.max(8,v)}%"><span>${new Date(d).getDate()}</span></div>`; }).join('');
+    html+='</div><div style="height:18px"></div></div>';
+    body.innerHTML=html;
+  }
+
+  // ---------- navigation ----------
+  function go(view){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+view).classList.add('active');
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.getAttribute('data-go')===view));
+    window.scrollTo(0,0);
+    if(view==='home') renderHome();
+    if(view==='checkin') renderCheckin();
+    if(view==='journal') renderJournal();
+    if(view==='insights') renderInsights();
+  }
+
+  // ---------- misc ----------
+  let toastT;
+  function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2600); }
+
+  function setTheme(th){ document.body.setAttribute('data-theme',th); db.settings.theme=th; save(db);
+    document.getElementById('themeBtn').textContent = th==='dark'?'☀️':'🌙';
+    document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on', b.getAttribute('data-theme-set')===th));
+    document.querySelector('meta[name=theme-color]').setAttribute('content', th==='dark'?'#0d1513':'#0e7c6b');
+  }
+  function setLang(lang){ L=lang; db.settings.lang=lang; save(db); applyI18n();
+    document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on', b.getAttribute('data-lang')===lang));
+    // re-render current
+    const active=document.querySelector('.view.active').id.replace('view-','');
+    renderHome(); if(active==='journal')renderJournal(); if(active==='insights')renderInsights(); if(active==='checkin')renderCheckin();
+  }
+
+  // ---------- events ----------
+  document.addEventListener('click', e=>{
+    const goEl = e.target.closest('[data-go]');
+    if(goEl){ go(goEl.getAttribute('data-go')); }
+  });
+  document.getElementById('saveCheckin').addEventListener('click', saveCheckin);
+  document.getElementById('saveJournal').addEventListener('click', saveJournal);
+  document.getElementById('themeBtn').addEventListener('click', ()=> setTheme(db.settings.theme==='dark'?'light':'dark'));
+  document.getElementById('themeSeg').addEventListener('click', e=>{ const b=e.target.closest('[data-theme-set]'); if(b) setTheme(b.getAttribute('data-theme-set')); });
+  document.getElementById('langSeg').addEventListener('click', e=>{ const b=e.target.closest('[data-lang]'); if(b) setLang(b.getAttribute('data-lang')); });
+  document.getElementById('setName').addEventListener('input', e=>{ db.settings.name=e.target.value.trim(); save(db); });
+
+  // donate button: open a payment popup with QR + copyable UPI ID (works on every device)
+  const donateModal = document.getElementById('donateModal');
+  document.getElementById('donateBtn').addEventListener('click', ()=>{
+    document.getElementById('upiIdText').textContent = UPI_ID;
+    const qr = document.getElementById('donateQR');
+    if (!qr.src) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(DONATE_URL);
+    document.getElementById('openUpiApp').style.display = isMobile ? '' : 'none';
+    donateModal.classList.add('show');
+  });
+  document.getElementById('copyUpi').addEventListener('click', ()=>{
+    if (navigator.clipboard) navigator.clipboard.writeText(UPI_ID).catch(()=>{});
+    toast(t('copied'));
+  });
+  document.getElementById('openUpiApp').addEventListener('click', ()=>{ window.location.href = DONATE_URL; });
+  document.getElementById('closeDonate').addEventListener('click', ()=> donateModal.classList.remove('show'));
+  donateModal.addEventListener('click', e=>{ if(e.target===donateModal) donateModal.classList.remove('show'); });
+
+  // crisis modal
+  const sosModal=document.getElementById('sosModal');
+  document.getElementById('sosBtn').addEventListener('click', ()=> sosModal.classList.add('show'));
+  document.getElementById('closeSos').addEventListener('click', ()=> sosModal.classList.remove('show'));
+  sosModal.addEventListener('click', e=>{ if(e.target===sosModal) sosModal.classList.remove('show'); });
+
+  // data export/import/delete
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='manas-updesh-backup-'+todayStr()+'.json'; a.click(); URL.revokeObjectURL(a.href);
+    toast(t('exported'));
+  });
+  document.getElementById('importBtn').addEventListener('click', ()=> document.getElementById('importFile').click());
+  document.getElementById('importFile').addEventListener('change', e=>{
+    const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+    r.onload=()=>{ try{ const d=JSON.parse(r.result); db={ entries:d.entries||{}, journal:d.journal||[], settings:Object.assign(db.settings,d.settings||{}) }; save(db); L=db.settings.lang||'en'; applyI18n(); setTheme(db.settings.theme||'light'); document.getElementById('setName').value=db.settings.name||''; go('home'); toast(t('imported')); }catch(err){ toast('Invalid file'); } };
+    r.readAsText(f);
+  });
+  document.getElementById('deleteBtn').addEventListener('click', ()=>{
+    if(confirm(t('deleteConfirm'))){ localStorage.removeItem(KEY); db={entries:{},journal:[],settings:{name:'',lang:L,theme:db.settings.theme}}; save(db); document.getElementById('setName').value=''; go('home'); }
+  });
+
+  // ---------- init ----------
+  applyI18n();
+  setTheme(db.settings.theme||'light');
+  setLang(db.settings.lang||'en');
+  document.getElementById('setName').value = db.settings.name||'';
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on', b.getAttribute('data-lang')===L));
+  renderHome();
+})();
+</script>
+</body>
+</html>
