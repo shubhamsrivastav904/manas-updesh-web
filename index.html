@@ -160,6 +160,22 @@
   .score-scale { display:flex; justify-content:space-between; font-size:.7rem; color:var(--text-faint); }
   .disclaimer-sm { font-size:.78rem; color:var(--text-faint); line-height:1.5; margin-top:14px; }
 
+  /* calm/tools card */
+  .calm-card { cursor:pointer; transition:.2s; background:linear-gradient(160deg,var(--surface),var(--brand-soft)); }
+  .calm-card:hover { transform:translateY(-2px); border-color:var(--brand); }
+
+  /* breathing */
+  .breathe-stage { text-align:center; padding:20px 0 8px; }
+  .breathe-circle { width:170px; height:170px; border-radius:50%; margin:10px auto; background:linear-gradient(135deg,var(--brand),var(--brand-2)); display:grid; place-items:center; color:#fff; font-family:'Poppins'; font-weight:700; font-size:1.1rem; transform:scale(1); transition:transform 4s ease-in-out; box-shadow:0 0 40px -8px var(--brand); }
+  .breathe-count { color:var(--text-faint); font-size:.9rem; margin-top:6px; }
+
+  /* recommended tool button on results */
+  .rec-tool { display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:1px solid var(--brand); background:var(--brand-soft); border-radius:14px; padding:13px 16px; cursor:pointer; font-family:inherit; color:inherit; margin-top:14px; transition:.2s; }
+  .rec-tool:hover { transform:translateY(-2px); }
+  .rec-tool .rt-ic { font-size:1.4rem; }
+  .rec-tool .rt-body b { display:block; font-family:'Poppins'; }
+  .rec-tool .rt-body small { color:var(--text-dim); }
+
   /* mini chart */
   .spark { display:flex; align-items:flex-end; gap:6px; height:90px; padding-top:8px; }
   .spark .bar { flex:1; background:linear-gradient(var(--brand-2),var(--brand)); border-radius:6px 6px 0 0; min-height:6px; transition:height .5s ease; position:relative; }
@@ -269,6 +285,16 @@
       <div class="stat"><div class="big" id="stAvg">–</div><div class="lbl" data-i18n="avgmood">Avg mood</div></div>
     </div>
 
+    <div class="card calm-card" data-go="tools">
+      <div class="check-row">
+        <div>
+          <h3 class="h" data-i18n="feelBetter">Feel better now 🌬️</h3>
+          <p class="subtle" data-i18n="feelBetterSub">Breathing, grounding & thought tools — relief in 60 seconds.</p>
+        </div>
+        <div class="check-arrow">→</div>
+      </div>
+    </div>
+
     <div class="section-title"><span data-i18n="last7">Last 7 days</span></div>
     <div class="card">
       <div class="spark" id="spark"></div>
@@ -347,6 +373,16 @@
     <div id="assessChooser" style="margin-top:16px;"></div>
     <div id="assessRunner" style="display:none;margin-top:16px;"></div>
     <div id="assessResult" style="display:none;margin-top:16px;"></div>
+    <div style="height:8px"></div>
+    <button class="btn btn-ghost" data-go="home" data-i18n="backhome">Back to home</button>
+  </section>
+
+  <!-- ============ TOOLS (felt-help) ============ -->
+  <section class="view" id="view-tools">
+    <div class="greeting" data-i18n="feelBetter">Feel better now 🌬️</div>
+    <div class="subtle" data-i18n="toolsIntro">Pick a tool. Each takes just a minute and works on your device.</div>
+    <div id="toolsChooser" style="margin-top:16px;"></div>
+    <div id="toolRunner" style="display:none;margin-top:16px;"></div>
     <div style="height:8px"></div>
     <button class="btn btn-ghost" data-go="home" data-i18n="backhome">Back to home</button>
   </section>
@@ -513,6 +549,24 @@
       deleteConfirm:"Delete ALL your data permanently? This cannot be undone.",
       imported:"Data imported ✓", exported:"Backup downloaded ✓",
       aboutText:"Manas Updesh is a private wellness companion. All your data is stored only on this device, in your browser — it is never sent to any server. Clearing your browser data will erase it, so use Export for backups. This app is a self-help tool and is NOT a substitute for professional medical advice, diagnosis, or treatment. If you are struggling, please consult a qualified mental-health professional.",
+      feelBetter:"Feel better now 🌬️",
+      feelBetterSub:"Breathing, grounding & thought tools — relief in 60 seconds.",
+      toolsIntro:"Pick a tool. Each takes just a minute and works on your device.",
+      backTools:"Back to tools", next:"Next", tryNow:"Try this now",
+      bReady:"Ready?", bStart:"Start", bStop:"Stop",
+      bIn:"Breathe in", bHold:"Hold", bOut:"Breathe out", bCycle:"Round {n}",
+      gIntro:"Notice and name, slowly…",
+      gSee:"things you can SEE around you", gHear:"things you can HEAR", gFeel:"things you can FEEL / touch", gSmell:"things you can SMELL", gTaste:"thing you can TASTE (or like the taste of)",
+      gPlaceholder:"Type what you notice (optional)…", gFinish:"Finish",
+      gDoneTitle:"Well done 🌿", gDoneMsg:"You brought yourself back to the present. Notice how your body feels now.",
+      cbtIntro:"Reframe a thought",
+      cbtSituation:"What happened? Briefly describe the situation.", cbtSituationPh:"e.g. I didn't get a reply to my message…",
+      cbtThought:"What thought went through your mind?", cbtThoughtPh:"e.g. They must be upset with me…",
+      cbtFor:"What's the evidence FOR this thought?", cbtForPh:"Facts that support it…",
+      cbtAgainst:"What's the evidence AGAINST it?", cbtAgainstPh:"Other explanations, past experience…",
+      cbtBalanced:"What's a more balanced, fair thought?", cbtBalancedPh:"e.g. They may just be busy; one reply doesn't define us…",
+      cbtDoneTitle:"Your balanced thought 💭", cbtDoneMsg:"You worked through it. Come back to this whenever the thought returns.",
+      cbtSaveJournal:"Save to journal",
       mhCheck:"Mental Health Check",
       mhCheckSub:"Validated 2-minute check-ins for mood, anxiety & wellbeing.",
       todayReflect:"Today's reflection ✍️",
@@ -555,6 +609,24 @@
       deleteConfirm:"सारा डेटा स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
       imported:"डेटा आयात हुआ ✓", exported:"बैकअप डाउनलोड हुआ ✓",
       aboutText:"मानस उपदेश एक निजी कल्याण साथी है। आपका सारा डेटा केवल इसी डिवाइस पर, आपके ब्राउज़र में संग्रहीत होता है — यह कभी किसी सर्वर पर नहीं भेजा जाता। ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा, इसलिए बैकअप के लिए निर्यात का उपयोग करें। यह ऐप एक स्व-सहायता उपकरण है और पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है। यदि आप संघर्ष कर रहे हैं, तो कृपया योग्य मानसिक-स्वास्थ्य विशेषज्ञ से परामर्श करें।",
+      feelBetter:"अभी बेहतर महसूस करें 🌬️",
+      feelBetterSub:"साँस, ग्राउंडिंग और विचार उपकरण — 60 सेकंड में राहत।",
+      toolsIntro:"एक उपकरण चुनें। हर एक में बस एक मिनट लगता है और यह आपके डिवाइस पर चलता है।",
+      backTools:"उपकरणों पर वापस", next:"आगे", tryNow:"इसे अभी आज़माएँ",
+      bReady:"तैयार?", bStart:"शुरू करें", bStop:"रोकें",
+      bIn:"साँस लें", bHold:"रोकें", bOut:"साँस छोड़ें", bCycle:"दौर {n}",
+      gIntro:"धीरे-धीरे ध्यान दें और नाम लें…",
+      gSee:"चीज़ें जो आप देख सकते हैं", gHear:"आवाज़ें जो आप सुन सकते हैं", gFeel:"चीज़ें जिन्हें आप छू/महसूस कर सकते हैं", gSmell:"गंध जो आप सूँघ सकते हैं", gTaste:"स्वाद जो आप महसूस कर सकते हैं",
+      gPlaceholder:"जो आप देखते हैं वह लिखें (वैकल्पिक)…", gFinish:"समाप्त",
+      gDoneTitle:"शाबाश 🌿", gDoneMsg:"आप वर्तमान में वापस आ गए। अब ध्यान दें कि आपका शरीर कैसा महसूस कर रहा है।",
+      cbtIntro:"एक विचार को पुनः ढालें",
+      cbtSituation:"क्या हुआ? स्थिति का संक्षेप में वर्णन करें।", cbtSituationPh:"जैसे: मेरे संदेश का उत्तर नहीं मिला…",
+      cbtThought:"आपके मन में कौन सा विचार आया?", cbtThoughtPh:"जैसे: वे मुझसे नाराज़ होंगे…",
+      cbtFor:"इस विचार के पक्ष में क्या प्रमाण है?", cbtForPh:"इसका समर्थन करने वाले तथ्य…",
+      cbtAgainst:"इसके विरुद्ध क्या प्रमाण है?", cbtAgainstPh:"अन्य व्याख्याएँ, पिछला अनुभव…",
+      cbtBalanced:"एक अधिक संतुलित, निष्पक्ष विचार क्या है?", cbtBalancedPh:"जैसे: शायद वे व्यस्त हैं; एक उत्तर हमें परिभाषित नहीं करता…",
+      cbtDoneTitle:"आपका संतुलित विचार 💭", cbtDoneMsg:"आपने इसे हल किया। जब भी यह विचार लौटे, यहाँ वापस आएँ।",
+      cbtSaveJournal:"डायरी में सहेजें",
       mhCheck:"मानसिक स्वास्थ्य जाँच",
       mhCheckSub:"मूड, चिंता और कल्याण के लिए 2-मिनट की मान्य जाँच।",
       todayReflect:"आज का चिंतन ✍️",
@@ -771,6 +843,7 @@
         <div class="score-scale"><span>${cfg.percent?'Low':'0'}</span><span>${cfg.percent?'High':cfg.max}</span></div>
         <p class="result-msg" style="margin-top:14px">${band.msg}</p>
         ${crisis ? crisisCard() : ''}
+        ${assessRecTool(cfg, total)}
         <p class="disclaimer-sm">${t('assessDisclaimer')}</p>
       </div>
       <button class="btn btn-brand" id="assessDone">Done</button>
@@ -778,7 +851,150 @@
       <button class="btn btn-ghost" id="assessAgain">Take another check</button>`;
     document.getElementById('assessDone').addEventListener('click',()=>go('home'));
     document.getElementById('assessAgain').addEventListener('click', renderAssessChooser);
+    bindRecTool(el);
     window.scrollTo(0,0);
+  }
+
+  function assessRecTool(cfg, total){
+    let id=null;
+    if(cfg.id==='phq9' && total>=5) id='reframe';
+    else if(cfg.id==='gad7' && total>=5) id='breathe';
+    else if(cfg.id==='who5' && Math.round((total/cfg.max)*100)<=50) id='breathe';
+    return id ? recToolHTML(id) : '';
+  }
+
+  // ---------- felt-help tools ----------
+  const TOOLS = {
+    breathe: { icon:"🌬️", title:"Box breathing", sub:"Calm your body in 1 minute" },
+    ground:  { icon:"🌿", title:"5-4-3-2-1 grounding", sub:"Come back to the present" },
+    reframe: { icon:"💭", title:"Reframe a thought", sub:"Challenge an unhelpful thought" }
+  };
+  let breatheTimer=null;
+
+  function renderToolsChooser(){
+    stopBreathing();
+    document.getElementById('toolRunner').style.display='none';
+    const wrap=document.getElementById('toolsChooser');
+    wrap.style.display='block';
+    wrap.innerHTML = Object.entries(TOOLS).map(([id,c])=>`
+      <button class="assess-opt" data-tool="${id}">
+        <div class="ao-ic">${c.icon}</div>
+        <div class="ao-body"><div class="ao-title">${c.title}</div><div class="ao-sub">${c.sub}</div></div>
+        <div class="ao-last">→</div>
+      </button>`).join('');
+    wrap.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>startTool(b.getAttribute('data-tool'))));
+  }
+
+  function toolRunnerEl(){ const r=document.getElementById('toolRunner'); document.getElementById('toolsChooser').style.display='none'; r.style.display='block'; window.scrollTo(0,0); return r; }
+  function toolBackBtns(r){
+    r.querySelector('#toolBack')?.addEventListener('click', renderToolsChooser);
+    r.querySelector('#toolHome')?.addEventListener('click', ()=>{ stopBreathing(); go('home'); });
+  }
+
+  function startTool(id){ stopBreathing(); if(id==='breathe') runBreathing(); else if(id==='ground') runGrounding(); else if(id==='reframe') runReframe(); }
+
+  // --- breathing ---
+  function runBreathing(){
+    const r=toolRunnerEl();
+    r.innerHTML=`
+      <div class="card breathe-stage">
+        <div class="breathe-circle" id="bCircle" data-i18n="bReady">Ready?</div>
+        <div class="breathe-count" id="bCount"></div>
+        <div style="height:14px"></div>
+        <button class="btn btn-brand" id="bToggle" data-i18n="bStart">Start</button>
+      </div>
+      <button class="btn btn-ghost" id="toolBack" data-i18n="backTools">Back to tools</button>`;
+    applyI18n();
+    let running=false, cycle=0;
+    const phases=[['bIn',1.55],['bHold',1.55],['bOut',1],['bHold',1]];
+    let pi=0;
+    const circle=r.querySelector('#bCircle'), countEl=r.querySelector('#bCount'), toggle=r.querySelector('#bToggle');
+    function step(){
+      const [key,scale]=phases[pi];
+      circle.style.transitionDuration='4s';
+      circle.style.transform='scale('+scale+')';
+      circle.textContent=t(key);
+      if(pi===0){ cycle++; countEl.textContent=t('bCycle').replace('{n}',cycle); }
+      pi=(pi+1)%phases.length;
+      breatheTimer=setTimeout(step,4000);
+    }
+    toggle.addEventListener('click',()=>{
+      if(running){ stopBreathing(); running=false; toggle.textContent=t('bStart'); circle.textContent=t('bReady'); circle.style.transform='scale(1)'; countEl.textContent=''; }
+      else { running=true; toggle.textContent=t('bStop'); pi=0; cycle=0; step(); }
+    });
+    toolBackBtns(r);
+  }
+  function stopBreathing(){ if(breatheTimer){ clearTimeout(breatheTimer); breatheTimer=null; } }
+
+  // --- 5-4-3-2-1 grounding ---
+  function runGrounding(){
+    const r=toolRunnerEl();
+    const steps=[
+      {n:5,key:'gSee'},{n:4,key:'gHear'},{n:3,key:'gFeel'},{n:2,key:'gSmell'},{n:1,key:'gTaste'}
+    ];
+    let i=0;
+    function draw(){
+      if(i>=steps.length){
+        r.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2rem">🌿</div><h3 class="h" style="margin:8px 0">${t('gDoneTitle')}</h3><p class="result-msg">${t('gDoneMsg')}</p></div>
+          <button class="btn btn-brand" id="toolHome" data-i18n="backhome">Back to home</button><div style="height:10px"></div>
+          <button class="btn btn-ghost" id="toolBack" data-i18n="backTools">Back to tools</button>`;
+        applyI18n(); toolBackBtns(r); return;
+      }
+      const s=steps[i];
+      r.innerHTML=`
+        <div class="q-period">${t('gIntro')}</div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:2.4rem;font-family:Poppins;font-weight:800;color:var(--brand)">${s.n}</div>
+          <div class="qt" style="margin:8px 0 14px">${t(s.key)}</div>
+          <textarea id="gNote" placeholder="${t('gPlaceholder')}" style="min-height:80px"></textarea>
+        </div>
+        <button class="btn btn-brand" id="gNext">${i===steps.length-1?t('gFinish'):t('next')}</button>
+        <div style="height:10px"></div>
+        <button class="btn btn-ghost" id="toolBack" data-i18n="backTools">Back to tools</button>`;
+      r.querySelector('#gNext').addEventListener('click',()=>{ i++; draw(); window.scrollTo(0,0); });
+      toolBackBtns(r);
+    }
+    draw();
+  }
+
+  // --- CBT thought reframe ---
+  function runReframe(){
+    const r=toolRunnerEl();
+    const steps=[
+      {key:'cbtSituation',ph:'cbtSituationPh'},
+      {key:'cbtThought',ph:'cbtThoughtPh'},
+      {key:'cbtFor',ph:'cbtForPh'},
+      {key:'cbtAgainst',ph:'cbtAgainstPh'},
+      {key:'cbtBalanced',ph:'cbtBalancedPh'}
+    ];
+    const ans=new Array(steps.length).fill('');
+    let i=0;
+    function draw(){
+      if(i>=steps.length){
+        const summary = `${t('cbtSituation')}: ${ans[0]}\n\n${t('cbtThought')}: ${ans[1]}\n\n${t('cbtBalanced')}: ${ans[4]}`;
+        r.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2rem">💭</div><h3 class="h" style="margin:8px 0">${t('cbtDoneTitle')}</h3>
+          <p class="result-msg" style="text-align:left;white-space:pre-wrap">${ans[4]?('"'+ans[4]+'"'):t('cbtDoneMsg')}</p></div>
+          <button class="btn btn-brand" id="cbtSave">${t('cbtSaveJournal')}</button><div style="height:10px"></div>
+          <button class="btn btn-ghost" id="toolHome" data-i18n="backhome">Back to home</button>`;
+        applyI18n();
+        r.querySelector('#cbtSave').addEventListener('click',()=>{ db.journal.push({id:Date.now(),date:Date.now(),text:summary}); save(db); toast(t('journaled')); go('home'); });
+        toolBackBtns(r); return;
+      }
+      const s=steps[i];
+      r.innerHTML=`
+        <div class="q-period">${t('cbtIntro')} (${i+1}/${steps.length})</div>
+        <div class="card">
+          <div class="qt">${t(s.key)}</div>
+          <textarea id="cbtIn" placeholder="${t(s.ph)}">${ans[i]}</textarea>
+        </div>
+        <button class="btn btn-brand" id="cbtNext">${i===steps.length-1?t('gFinish'):t('next')}</button>
+        <div style="height:10px"></div>
+        <button class="btn btn-ghost" id="toolBack" data-i18n="backTools">Back to tools</button>`;
+      const ta=r.querySelector('#cbtIn'); ta.focus();
+      r.querySelector('#cbtNext').addEventListener('click',()=>{ ans[i]=ta.value.trim(); i++; draw(); window.scrollTo(0,0); });
+      toolBackBtns(r);
+    }
+    draw();
   }
 
   function applyI18n(){
@@ -853,7 +1069,25 @@
     else if (e.mood<=1) { msg=t('msgVeryLow'); crisis=true; }
     else { msg=t('msgLow'); crisis = e.mood<=2; }
     document.getElementById('resultMsg').textContent = msg;
-    document.getElementById('resultCrisis').innerHTML = crisis ? crisisCard() : '';
+    // smart routing: recommend a tool when the day is hard
+    let rec = '';
+    if (e.mood<=2) rec='ground';
+    else if (e.stress<=2) rec='breathe';
+    else if (s<60) rec='breathe';
+    const cont = document.getElementById('resultCrisis');
+    cont.innerHTML = (crisis ? crisisCard() : '') + (rec ? recToolHTML(rec) : '');
+    bindRecTool(cont);
+  }
+
+  function recToolHTML(id){
+    return `<button class="rec-tool" data-starttool="${id}">
+      <span class="rt-ic">${TOOLS[id].icon}</span>
+      <span class="rt-body"><b>${t('tryNow')}</b><small>${TOOLS[id].title}</small></span>
+    </button>`;
+  }
+  function bindRecTool(container){
+    const b=container.querySelector('[data-starttool]');
+    if(b) b.addEventListener('click',()=>{ const id=b.getAttribute('data-starttool'); go('tools'); startTool(id); });
   }
 
   function crisisCard(){
@@ -998,11 +1232,13 @@
     document.getElementById('view-'+view).classList.add('active');
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.getAttribute('data-go')===view));
     window.scrollTo(0,0);
+    if(view!=='tools') stopBreathing();
     if(view==='home') renderHome();
     if(view==='checkin') renderCheckin();
     if(view==='journal') renderJournal();
     if(view==='insights') renderInsights();
     if(view==='assess') renderAssessChooser();
+    if(view==='tools') renderToolsChooser();
   }
 
   // ---------- misc ----------
