@@ -1028,9 +1028,10 @@
       if(i>=steps.length){
         const summary = `${t('cbtSituation')}: ${ans[0]}\n\n${t('cbtThought')}: ${ans[1]}\n\n${t('cbtBalanced')}: ${ans[4]}`;
         r.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2rem">💭</div><h3 class="h" style="margin:8px 0">${t('cbtDoneTitle')}</h3>
-          <p class="result-msg" style="text-align:left;white-space:pre-wrap">${ans[4]?('"'+ans[4]+'"'):t('cbtDoneMsg')}</p></div>
+          <p class="result-msg" id="cbtBalancedOut" style="text-align:left;white-space:pre-wrap"></p></div>
           <button class="btn btn-brand" id="cbtSave">${t('cbtSaveJournal')}</button><div style="height:10px"></div>
           <button class="btn btn-ghost" id="toolHome" data-i18n="backhome">Back to home</button>`;
+        r.querySelector('#cbtBalancedOut').textContent = ans[4] ? ('"'+ans[4]+'"') : t('cbtDoneMsg'); // textContent = no XSS
         applyI18n();
         r.querySelector('#cbtSave').addEventListener('click',()=>{ db.journal.push({id:Date.now(),date:Date.now(),text:summary}); save(db); toast(t('journaled')); go('home'); });
         toolBackBtns(r); return;
@@ -1040,12 +1041,12 @@
         <div class="q-period">${t('cbtIntro')} (${i+1}/${steps.length})</div>
         <div class="card">
           <div class="qt">${t(s.key)}</div>
-          <textarea id="cbtIn" placeholder="${t(s.ph)}">${ans[i]}</textarea>
+          <textarea id="cbtIn" placeholder="${t(s.ph)}"></textarea>
         </div>
         <button class="btn btn-brand" id="cbtNext">${i===steps.length-1?t('gFinish'):t('next')}</button>
         <div style="height:10px"></div>
         <button class="btn btn-ghost" id="toolBack" data-i18n="backTools">Back to tools</button>`;
-      const ta=r.querySelector('#cbtIn'); ta.focus();
+      const ta=r.querySelector('#cbtIn'); ta.value=ans[i]; ta.focus(); // set via .value = no breakout
       r.querySelector('#cbtNext').addEventListener('click',()=>{ ans[i]=ta.value.trim(); i++; draw(); window.scrollTo(0,0); });
       toolBackBtns(r);
     }
