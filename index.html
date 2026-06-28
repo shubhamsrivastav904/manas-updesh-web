@@ -167,6 +167,8 @@
   .onb-bg.show { display:flex; }
   /* while onboarding is open, hide the bottom nav so it can't bleed through on phones */
   body.onb-active nav.tabbar { display:none; }
+  /* lock background scroll while any overlay is open (top set inline to -scrollY) */
+  body.scroll-locked { position:fixed; left:0; right:0; width:100%; overflow:hidden; }
   .onb { width:100%; max-width:420px; text-align:center; margin:auto; animation:fade .4s ease; }
   .onb-logo { width:72px; height:72px; border-radius:20px; background:#fff; box-shadow:var(--shadow-lg); padding:8px; margin-bottom:16px; }
   .onb h2 { font-size:1.6rem; margin-bottom:6px; }
@@ -1328,28 +1330,42 @@
   document.getElementById('langSeg').addEventListener('click', e=>{ const b=e.target.closest('[data-lang]'); if(b) setLang(b.getAttribute('data-lang')); });
   document.getElementById('setName').addEventListener('input', e=>{ db.settings.name=e.target.value.trim(); save(db); });
 
+  // ---------- body scroll-lock (prevents the page behind an overlay from scrolling) ----------
+  let _scrollY = 0, _lockCount = 0;
+  function lockScroll(on){
+    if(on){
+      _lockCount++;
+      if(_lockCount===1){ _scrollY=window.scrollY; document.body.style.top=`-${_scrollY}px`; document.body.classList.add('scroll-locked'); }
+    } else {
+      _lockCount = Math.max(0, _lockCount-1);
+      if(_lockCount===0){ document.body.classList.remove('scroll-locked'); document.body.style.top=''; window.scrollTo(0,_scrollY); }
+    }
+  }
+
   // donate button: open a payment popup with QR + copyable UPI ID (works on every device)
   const donateModal = document.getElementById('donateModal');
+  function openModal(m){ m.classList.add('show'); lockScroll(true); }
+  function closeModal(m){ m.classList.remove('show'); lockScroll(false); }
   document.getElementById('donateBtn').addEventListener('click', ()=>{
     document.getElementById('upiIdText').textContent = UPI_ID;
     const qr = document.getElementById('donateQR');
     if (!qr.src) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(DONATE_URL);
     document.getElementById('openUpiApp').style.display = isMobile ? '' : 'none';
-    donateModal.classList.add('show');
+    openModal(donateModal);
   });
   document.getElementById('copyUpi').addEventListener('click', ()=>{
     if (navigator.clipboard) navigator.clipboard.writeText(UPI_ID).catch(()=>{});
     toast(t('copied'));
   });
   document.getElementById('openUpiApp').addEventListener('click', ()=>{ window.location.href = DONATE_URL; });
-  document.getElementById('closeDonate').addEventListener('click', ()=> donateModal.classList.remove('show'));
-  donateModal.addEventListener('click', e=>{ if(e.target===donateModal) donateModal.classList.remove('show'); });
+  document.getElementById('closeDonate').addEventListener('click', ()=> closeModal(donateModal));
+  donateModal.addEventListener('click', e=>{ if(e.target===donateModal) closeModal(donateModal); });
 
   // crisis modal
   const sosModal=document.getElementById('sosModal');
-  document.getElementById('sosBtn').addEventListener('click', ()=> sosModal.classList.add('show'));
-  document.getElementById('closeSos').addEventListener('click', ()=> sosModal.classList.remove('show'));
-  sosModal.addEventListener('click', e=>{ if(e.target===sosModal) sosModal.classList.remove('show'); });
+  document.getElementById('sosBtn').addEventListener('click', ()=> openModal(sosModal));
+  document.getElementById('closeSos').addEventListener('click', ()=> closeModal(sosModal));
+  sosModal.addEventListener('click', e=>{ if(e.target===sosModal) closeModal(sosModal); });
 
   // data export/import/delete
   document.getElementById('exportBtn').addEventListener('click', ()=>{
@@ -1393,6 +1409,7 @@
     document.getElementById('onbNameInput').value = db.settings.name||'';
     scr.classList.add('show');
     document.body.classList.add('onb-active'); // hide bottom nav during onboarding
+    lockScroll(true);
   }
   function finishOnboarding(){
     db.settings.name = document.getElementById('onbNameInput').value.trim();
@@ -1402,10 +1419,11 @@
     document.getElementById('setName').value = db.settings.name;
     document.getElementById('onbScreen').classList.remove('show');
     document.body.classList.remove('onb-active'); // restore bottom nav
+    lockScroll(false);
     renderHome();
   }
   document.getElementById('onbStart').addEventListener('click', finishOnboarding);
-  document.getElementById('onbSkip').addEventListener('click', ()=>{ db.settings.onboarded=true; save(db); document.getElementById('onbScreen').classList.remove('show'); document.body.classList.remove('onb-active'); });
+  document.getElementById('onbSkip').addEventListener('click', ()=>{ db.settings.onboarded=true; save(db); document.getElementById('onbScreen').classList.remove('show'); document.body.classList.remove('onb-active'); lockScroll(false); });
   document.getElementById('onbNameInput').addEventListener('keydown', e=>{ if(e.key==='Enter') finishOnboarding(); });
 
   // ---------- init ----------
