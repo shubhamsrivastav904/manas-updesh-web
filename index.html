@@ -58,7 +58,7 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
-    padding-bottom: 84px;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
   h1,h2,h3,.h { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.01em; }
   .app { max-width: 560px; margin: 0 auto; padding: 0 16px; }
@@ -163,9 +163,11 @@
   .disclaimer-sm { font-size:.78rem; color:var(--text-faint); line-height:1.5; margin-top:14px; }
 
   /* onboarding */
-  .onb-bg { position:fixed; inset:0; z-index:200; background:linear-gradient(160deg,var(--bg-grad-1),var(--bg) 45%,var(--bg-grad-2)); display:none; align-items:center; justify-content:center; padding:24px; overflow-y:auto; }
+  .onb-bg { position:fixed; inset:0; z-index:300; background:linear-gradient(160deg,var(--bg-grad-1),var(--bg) 45%,var(--bg-grad-2)); display:none; align-items:flex-start; justify-content:center; padding:24px calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left)); overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .onb-bg.show { display:flex; }
-  .onb { width:100%; max-width:420px; text-align:center; animation:fade .4s ease; }
+  /* while onboarding is open, hide the bottom nav so it can't bleed through on phones */
+  body.onb-active nav.tabbar { display:none; }
+  .onb { width:100%; max-width:420px; text-align:center; margin:auto; animation:fade .4s ease; }
   .onb-logo { width:72px; height:72px; border-radius:20px; background:#fff; box-shadow:var(--shadow-lg); padding:8px; margin-bottom:16px; }
   .onb h2 { font-size:1.6rem; margin-bottom:6px; }
   .onb > p.subtle { margin-bottom:22px; }
@@ -1390,6 +1392,7 @@
     }));
     document.getElementById('onbNameInput').value = db.settings.name||'';
     scr.classList.add('show');
+    document.body.classList.add('onb-active'); // hide bottom nav during onboarding
   }
   function finishOnboarding(){
     db.settings.name = document.getElementById('onbNameInput').value.trim();
@@ -1398,10 +1401,11 @@
     save(db);
     document.getElementById('setName').value = db.settings.name;
     document.getElementById('onbScreen').classList.remove('show');
+    document.body.classList.remove('onb-active'); // restore bottom nav
     renderHome();
   }
   document.getElementById('onbStart').addEventListener('click', finishOnboarding);
-  document.getElementById('onbSkip').addEventListener('click', ()=>{ db.settings.onboarded=true; save(db); document.getElementById('onbScreen').classList.remove('show'); });
+  document.getElementById('onbSkip').addEventListener('click', ()=>{ db.settings.onboarded=true; save(db); document.getElementById('onbScreen').classList.remove('show'); document.body.classList.remove('onb-active'); });
   document.getElementById('onbNameInput').addEventListener('keydown', e=>{ if(e.key==='Enter') finishOnboarding(); });
 
   // ---------- init ----------
