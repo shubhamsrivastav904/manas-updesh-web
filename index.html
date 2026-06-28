@@ -8,6 +8,27 @@
 
 <title>Manas Updesh — Your Daily Mental Wellness Companion</title>
 <meta name="description" content="Manas Updesh: a private, free daily mental-wellness companion. Track your mood, sleep, energy and stress, journal your thoughts, and see your progress. Your data stays on your device." />
+
+<!-- PWA / install -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="logo.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Manas Updesh" />
+
+<!-- Social preview (Open Graph + Twitter) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Manas Updesh" />
+<meta property="og:title" content="Manas Updesh — Your Daily Mental Wellness Companion" />
+<meta property="og:description" content="A free, private space to check in on your mood, journal, take validated wellness check-ins, and calm down with breathing & grounding tools. Your data stays on your device." />
+<meta property="og:url" content="https://manasupdesh.netlify.app/" />
+<meta property="og:image" content="https://manasupdesh.netlify.app/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Manas Updesh — Your Daily Mental Wellness Companion" />
+<meta name="twitter:description" content="A free, private space to check in, journal, and calm down. Your data stays on your device." />
+<meta name="twitter:image" content="https://manasupdesh.netlify.app/og.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -112,6 +133,9 @@
   .support-card .support-ic { font-size:2rem; }
   .support-card h3 { font-size:1.1rem; margin:8px 0 6px; }
   .support-card p { margin-bottom:16px; }
+  .social-row { display:flex; gap:10px; justify-content:center; margin-top:14px; }
+  .social-link { display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:700; color:var(--text-dim); text-decoration:none; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:8px 12px; transition:.2s; }
+  .social-link:hover { color:var(--brand); border-color:var(--brand); }
 
   .upi-box { display:flex; align-items:center; gap:8px; justify-content:center; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
   .upi-box span { font-weight:700; font-size:.92rem; word-break:break-all; }
@@ -347,6 +371,9 @@
 
     <div class="card">
       <div class="affirm" id="affirmation">“You are doing better than you think.”</div>
+      <div style="text-align:center;margin-top:10px">
+        <button class="btn btn-ghost" id="shareQuoteBtn" style="display:inline-flex;width:auto;padding:8px 16px;font-size:.85rem" data-i18n="shareQuote">Share this 🌿</button>
+      </div>
     </div>
 
     <div class="card support-card">
@@ -354,6 +381,16 @@
       <h3 class="h" id="supportTitle" data-i18n="supportTitle">Help keep Manas Updesh free</h3>
       <p class="subtle" id="supportText" data-i18n="supportText">Manas Updesh is free for everyone and always will be. If it has helped you, a small donation keeps it running and supports mental wellness for others.</p>
       <button class="btn btn-brand" id="donateBtn" data-i18n="donate">Donate for mental health</button>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <h3 class="h" style="font-size:1.05rem;margin-bottom:6px" data-i18n="spreadTitle">Help someone who needs this 🌱</h3>
+      <p class="subtle" style="margin-bottom:14px" data-i18n="spreadSub">Sharing a private, free tool could be exactly what a friend needs today.</p>
+      <button class="btn btn-brand" id="shareAppBtn" data-i18n="shareApp">Share Manas Updesh</button>
+      <div class="social-row">
+        <a class="social-link" href="https://www.instagram.com/manasupdesh.comm" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷 Instagram</a>
+        <a class="social-link" href="https://www.linkedin.com/company/manas-updesh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in LinkedIn</a>
+      </div>
     </div>
   </section>
 
@@ -611,6 +648,13 @@
       deleteConfirm:"Delete ALL your data permanently? This cannot be undone.",
       imported:"Data imported ✓", exported:"Backup downloaded ✓",
       aboutText:"Manas Updesh is a private wellness companion. All your data is stored only on this device, in your browser — it is never sent to any server. Clearing your browser data will erase it, so use Export for backups. This app is a self-help tool and is NOT a substitute for professional medical advice, diagnosis, or treatment. If you are struggling, please consult a qualified mental-health professional.",
+      shareQuote:"Share this 🌿",
+      shareApp:"Share Manas Updesh",
+      spreadTitle:"Help someone who needs this 🌱",
+      spreadSub:"Sharing a private, free tool could be exactly what a friend needs today.",
+      shareText:"Manas Updesh — a free, private space for your mental wellness 🌱",
+      linkCopied:"Link copied — paste it anywhere 💚",
+      imgSaved:"Image saved — share it on your story!",
       fbTitle:"💡 Suggest an improvement",
       fbSub:"Found a bug or have an idea? We read every message.",
       fbSend:"Send suggestion",
@@ -684,6 +728,13 @@
       deleteConfirm:"सारा डेटा स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
       imported:"डेटा आयात हुआ ✓", exported:"बैकअप डाउनलोड हुआ ✓",
       aboutText:"मानस उपदेश एक निजी कल्याण साथी है। आपका सारा डेटा केवल इसी डिवाइस पर, आपके ब्राउज़र में संग्रहीत होता है — यह कभी किसी सर्वर पर नहीं भेजा जाता। ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा, इसलिए बैकअप के लिए निर्यात का उपयोग करें। यह ऐप एक स्व-सहायता उपकरण है और पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है। यदि आप संघर्ष कर रहे हैं, तो कृपया योग्य मानसिक-स्वास्थ्य विशेषज्ञ से परामर्श करें।",
+      shareQuote:"इसे साझा करें 🌿",
+      shareApp:"मानस उपदेश साझा करें",
+      spreadTitle:"किसी ज़रूरतमंद की मदद करें 🌱",
+      spreadSub:"एक निजी, निःशुल्क उपकरण साझा करना किसी मित्र के लिए ठीक वही हो सकता है जिसकी उसे आज ज़रूरत है।",
+      shareText:"मानस उपदेश — आपके मानसिक कल्याण के लिए एक निःशुल्क, निजी जगह 🌱",
+      linkCopied:"लिंक कॉपी हो गया — कहीं भी पेस्ट करें 💚",
+      imgSaved:"छवि सहेजी गई — इसे अपनी स्टोरी पर साझा करें!",
       fbTitle:"💡 सुधार का सुझाव दें",
       fbSub:"कोई बग मिला या कोई विचार है? हम हर संदेश पढ़ते हैं।",
       fbSend:"सुझाव भेजें",
@@ -1354,6 +1405,51 @@
   document.getElementById('saveCheckin').addEventListener('click', saveCheckin);
   document.getElementById('saveJournal').addEventListener('click', saveJournal);
   document.getElementById('newPrompt').addEventListener('click', ()=>{ journalPromptIdx=(journalPromptIdx+1)%PROMPTS.length; renderJournalPrompt(); });
+
+  // ---------- sharing / growth ----------
+  const APP_URL = 'https://manasupdesh.netlify.app/';
+  async function copyLink(){
+    const txt = t('shareText') + ' ' + APP_URL;
+    try { await navigator.clipboard.writeText(txt); } catch(e){}
+    toast(t('linkCopied'));
+  }
+  document.getElementById('shareAppBtn').addEventListener('click', async ()=>{
+    const data = { title:'Manas Updesh', text:t('shareText'), url:APP_URL };
+    if (navigator.share){ try{ await navigator.share(data); }catch(e){} }
+    else { copyLink(); }
+  });
+  function wrapText(ctx,text,cx,cy,maxW,lh){
+    const words=text.split(' '); let line=''; const lines=[];
+    for(const w of words){ const test=line?line+' '+w:w; if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=w; } else line=test; }
+    if(line) lines.push(line);
+    const startY=cy-(lines.length-1)*lh/2;
+    lines.forEach((l,i)=>ctx.fillText(l, cx, startY+i*lh));
+  }
+  function makeQuoteImage(quote){
+    return new Promise(resolve=>{
+      const S=1080, c=document.createElement('canvas'); c.width=S; c.height=S; const x=c.getContext('2d');
+      const g=x.createLinearGradient(0,0,S,S); g.addColorStop(0,'#2f6bd4'); g.addColorStop(1,'#5aa0f2');
+      x.fillStyle=g; x.fillRect(0,0,S,S);
+      x.textAlign='center'; x.textBaseline='middle';
+      x.font='84px sans-serif'; x.fillText('🌱', S/2, 215);
+      x.fillStyle='#ffffff'; x.font='600 62px Georgia, serif';
+      wrapText(x, quote, S/2, S/2, S-220, 84);
+      x.font='700 40px sans-serif'; x.fillStyle='rgba(255,255,255,.96)'; x.fillText('Manas Updesh', S/2, S-165);
+      x.font='400 30px sans-serif'; x.fillStyle='rgba(255,255,255,.82)'; x.fillText('manasupdesh.netlify.app', S/2, S-112);
+      c.toBlob(b=>resolve(b), 'image/png');
+    });
+  }
+  document.getElementById('shareQuoteBtn').addEventListener('click', async ()=>{
+    const quote = document.getElementById('affirmation').textContent;
+    const blob = await makeQuoteImage(quote);
+    const file = new File([blob], 'manas-updesh.png', { type:'image/png' });
+    if (navigator.canShare && navigator.canShare({ files:[file] })){
+      try{ await navigator.share({ files:[file], text: t('shareText') + ' ' + APP_URL }); }catch(e){}
+    } else {
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='manas-updesh.png'; a.click(); URL.revokeObjectURL(a.href);
+      toast(t('imgSaved'));
+    }
+  });
 
   // suggestion form -> Netlify Forms (captured server-side, emailed to you; no backend code)
   const fbForm = document.getElementById('feedbackForm');
