@@ -114,6 +114,52 @@
   .upi-box { display:flex; align-items:center; gap:8px; justify-content:center; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
   .upi-box span { font-weight:700; font-size:.92rem; word-break:break-all; }
 
+  /* mental health check card */
+  .check-card { cursor:pointer; transition:.2s; }
+  .check-card:hover { transform:translateY(-2px); border-color:var(--brand); }
+  .check-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .check-row h3 { font-size:1.1rem; }
+  .check-arrow { font-size:1.5rem; color:var(--brand); }
+  .check-scores { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .mini-score { flex:1; min-width:80px; text-align:center; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 6px; }
+  .mini-score .mv { font-family:'Poppins'; font-weight:700; font-size:1.1rem; }
+  .mini-score .ml { font-size:.68rem; color:var(--text-faint); margin-top:2px; }
+
+  /* reflection prompt */
+  .reflect-label, .prompt-label { font-size:.78rem; font-weight:700; color:var(--brand); text-transform:uppercase; letter-spacing:.04em; }
+  .reflect-q { font-family:'Poppins'; font-size:1.15rem; line-height:1.4; margin-top:8px; }
+  .prompt-box { background:var(--brand-soft); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:12px; position:relative; }
+  .prompt-text { display:block; font-family:'Poppins'; font-size:1.02rem; margin-top:6px; padding-right:28px; }
+  .prompt-new { position:absolute; top:10px; right:10px; background:none; border:none; cursor:pointer; font-size:1rem; opacity:.7; }
+  .prompt-new:hover { opacity:1; }
+
+  /* assessment chooser + runner */
+  .assess-opt { display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:12px; cursor:pointer; transition:.2s; box-shadow:var(--shadow); text-align:left; width:100%; font-family:inherit; color:inherit; }
+  .assess-opt:hover { transform:translateY(-2px); border-color:var(--brand); }
+  .assess-opt .ao-ic { width:44px; height:44px; border-radius:12px; background:var(--brand-soft); display:grid; place-items:center; font-size:1.4rem; flex:none; }
+  .assess-opt .ao-body { flex:1; }
+  .assess-opt .ao-title { font-weight:700; font-family:'Poppins'; }
+  .assess-opt .ao-sub { font-size:.82rem; color:var(--text-faint); }
+  .assess-opt .ao-last { font-size:.78rem; font-weight:700; color:var(--brand); white-space:nowrap; }
+
+  .q-block { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:12px; box-shadow:var(--shadow); }
+  .q-block .qn { font-weight:700; margin-bottom:4px; font-size:.8rem; color:var(--text-faint); }
+  .q-block .qt { font-family:'Poppins'; font-size:1.02rem; margin-bottom:12px; }
+  .q-opts { display:grid; gap:8px; }
+  .q-opt { text-align:left; border:2px solid var(--border); background:var(--surface-2); border-radius:12px; padding:11px 14px; cursor:pointer; font-family:inherit; font-size:.92rem; color:inherit; transition:.15s; }
+  .q-opt:hover { border-color:var(--brand); }
+  .q-opt.sel { border-color:var(--brand); background:var(--brand-soft); font-weight:700; }
+  .q-period { font-size:.85rem; color:var(--text-dim); background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
+
+  .score-hero { text-align:center; padding:8px 0 4px; }
+  .score-num { font-family:'Poppins'; font-size:3rem; font-weight:800; line-height:1; }
+  .score-max { font-size:1rem; color:var(--text-faint); }
+  .score-band { display:inline-block; font-weight:700; padding:5px 16px; border-radius:999px; margin-top:10px; font-size:.92rem; }
+  .score-bar { height:10px; border-radius:999px; background:var(--surface-2); overflow:hidden; margin:16px 0 6px; }
+  .score-bar > i { display:block; height:100%; border-radius:999px; transition:width .8s ease; }
+  .score-scale { display:flex; justify-content:space-between; font-size:.7rem; color:var(--text-faint); }
+  .disclaimer-sm { font-size:.78rem; color:var(--text-faint); line-height:1.5; margin-top:14px; }
+
   /* mini chart */
   .spark { display:flex; align-items:flex-end; gap:6px; height:90px; padding-top:8px; }
   .spark .bar { flex:1; background:linear-gradient(var(--brand-2),var(--brand)); border-radius:6px 6px 0 0; min-height:6px; transition:height .5s ease; position:relative; }
@@ -229,6 +275,23 @@
       <div class="faint" style="text-align:center;margin-top:24px" id="sparkEmpty"></div>
     </div>
 
+    <div class="card check-card" data-go="assess">
+      <div class="check-row">
+        <div>
+          <h3 class="h" data-i18n="mhCheck">Mental Health Check</h3>
+          <p class="subtle" data-i18n="mhCheckSub">Validated 2-minute check-ins for mood, anxiety & wellbeing.</p>
+        </div>
+        <div class="check-arrow">→</div>
+      </div>
+      <div class="check-scores" id="homeScores"></div>
+    </div>
+
+    <div class="card">
+      <div class="reflect-label" data-i18n="todayReflect">Today's reflection ✍️</div>
+      <div class="reflect-q" id="homeReflect"></div>
+      <button class="btn btn-ghost" data-go="journal" data-i18n="reflectWrite" style="margin-top:12px">Write about this</button>
+    </div>
+
     <div class="card">
       <div class="affirm" id="affirmation">“You are doing better than you think.”</div>
     </div>
@@ -277,12 +340,28 @@
     <button class="btn btn-ghost" data-go="journal" data-i18n="writejournal">Write in journal</button>
   </section>
 
+  <!-- ============ ASSESSMENTS ============ -->
+  <section class="view" id="view-assess">
+    <div class="greeting" data-i18n="mhCheck">Mental Health Check</div>
+    <div class="subtle" data-i18n="assessIntro">Quick, science-backed check-ins. Private to your device. Not a diagnosis.</div>
+    <div id="assessChooser" style="margin-top:16px;"></div>
+    <div id="assessRunner" style="display:none;margin-top:16px;"></div>
+    <div id="assessResult" style="display:none;margin-top:16px;"></div>
+    <div style="height:8px"></div>
+    <button class="btn btn-ghost" data-go="home" data-i18n="backhome">Back to home</button>
+  </section>
+
   <!-- ============ JOURNAL ============ -->
   <section class="view" id="view-journal">
     <div class="greeting" data-i18n="journal">Journal</div>
     <div class="subtle" data-i18n="journalsub">A private space for your thoughts.</div>
     <div class="card" style="margin-top:16px;">
-      <textarea id="jText" placeholder="What happened today? How did it make you feel?"></textarea>
+      <div class="prompt-box">
+        <span class="prompt-label" data-i18n="promptLabel">Reflect on…</span>
+        <span id="jPrompt" class="prompt-text"></span>
+        <button class="prompt-new" id="newPrompt" title="New prompt">🔄</button>
+      </div>
+      <textarea id="jText" placeholder="Write freely — no one else will read this."></textarea>
       <div style="height:12px"></div>
       <button class="btn btn-brand" id="saveJournal" data-i18n="saveentry">Save entry</button>
     </div>
@@ -406,6 +485,7 @@
   let db = load();
   db.entries = db.entries || {};   // {date: {mood,sleep,energy,stress,note}}
   db.journal = db.journal || [];   // [{id,date,text}]
+  db.assessments = db.assessments || { phq9:[], gad7:[], who5:[] }; // each: {date,total,band}
   db.settings = db.settings || { name:'', lang:'en', theme:'light' };
 
   // ---------- i18n ----------
@@ -433,6 +513,13 @@
       deleteConfirm:"Delete ALL your data permanently? This cannot be undone.",
       imported:"Data imported ✓", exported:"Backup downloaded ✓",
       aboutText:"Manas Updesh is a private wellness companion. All your data is stored only on this device, in your browser — it is never sent to any server. Clearing your browser data will erase it, so use Export for backups. This app is a self-help tool and is NOT a substitute for professional medical advice, diagnosis, or treatment. If you are struggling, please consult a qualified mental-health professional.",
+      mhCheck:"Mental Health Check",
+      mhCheckSub:"Validated 2-minute check-ins for mood, anxiety & wellbeing.",
+      todayReflect:"Today's reflection ✍️",
+      reflectWrite:"Write about this",
+      assessIntro:"Quick, science-backed check-ins. Private to your device. Not a diagnosis.",
+      promptLabel:"Reflect on…",
+      assessDisclaimer:"This is a self-screening tool based on standard questionnaires (PHQ-9, GAD-7, WHO-5) — not a diagnosis. If you're struggling, please talk to a qualified mental-health professional.",
       donate:"Donate for mental health",
       donateScan:"Scan the QR with any UPI app, or copy the UPI ID below to donate.",
       openUpi:"Open UPI app",
@@ -468,6 +555,13 @@
       deleteConfirm:"सारा डेटा स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
       imported:"डेटा आयात हुआ ✓", exported:"बैकअप डाउनलोड हुआ ✓",
       aboutText:"मानस उपदेश एक निजी कल्याण साथी है। आपका सारा डेटा केवल इसी डिवाइस पर, आपके ब्राउज़र में संग्रहीत होता है — यह कभी किसी सर्वर पर नहीं भेजा जाता। ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा, इसलिए बैकअप के लिए निर्यात का उपयोग करें। यह ऐप एक स्व-सहायता उपकरण है और पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है। यदि आप संघर्ष कर रहे हैं, तो कृपया योग्य मानसिक-स्वास्थ्य विशेषज्ञ से परामर्श करें।",
+      mhCheck:"मानसिक स्वास्थ्य जाँच",
+      mhCheckSub:"मूड, चिंता और कल्याण के लिए 2-मिनट की मान्य जाँच।",
+      todayReflect:"आज का चिंतन ✍️",
+      reflectWrite:"इस पर लिखें",
+      assessIntro:"त्वरित, विज्ञान-आधारित जाँच। आपके डिवाइस पर निजी। यह निदान नहीं है।",
+      promptLabel:"इस पर सोचें…",
+      assessDisclaimer:"यह मानक प्रश्नावली (PHQ-9, GAD-7, WHO-5) पर आधारित एक स्व-जाँच उपकरण है — निदान नहीं। यदि आप संघर्ष कर रहे हैं, तो कृपया किसी योग्य मानसिक-स्वास्थ्य विशेषज्ञ से बात करें।",
       donate:"मानसिक स्वास्थ्य के लिए दान करें",
       donateScan:"किसी भी UPI ऐप से QR स्कैन करें, या नीचे दी गई UPI आईडी कॉपी करके दान करें।",
       openUpi:"UPI ऐप खोलें",
@@ -483,6 +577,209 @@
   };
   let L = db.settings.lang || 'en';
   const t = k => (I[L] && I[L][k]) || I.en[k] || k;
+
+  // ---------- validated assessments (public-domain instruments) ----------
+  const OPT4 = [
+    {label:"Not at all", value:0},
+    {label:"Several days", value:1},
+    {label:"More than half the days", value:2},
+    {label:"Nearly every day", value:3}
+  ];
+  const OPT5 = [
+    {label:"All of the time", value:5},
+    {label:"Most of the time", value:4},
+    {label:"More than half the time", value:3},
+    {label:"Less than half the time", value:2},
+    {label:"Some of the time", value:1},
+    {label:"At no time", value:0}
+  ];
+  const ASSESS = {
+    phq9: {
+      id:"phq9", icon:"🧠", title:"Mood & Depression", sub:"PHQ-9 · 9 questions", max:27, options:OPT4,
+      period:"Over the last 2 weeks, how often have you been bothered by the following problems?",
+      crisisQ:8, // index of self-harm item
+      questions:[
+        "Little interest or pleasure in doing things",
+        "Feeling down, depressed, or hopeless",
+        "Trouble falling/staying asleep, or sleeping too much",
+        "Feeling tired or having little energy",
+        "Poor appetite or overeating",
+        "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+        "Trouble concentrating on things, such as reading or watching TV",
+        "Moving or speaking so slowly that others could have noticed — or being fidgety/restless",
+        "Thoughts that you would be better off dead, or of hurting yourself"
+      ],
+      bands:[
+        {max:4, label:"Minimal", color:"#14a085", msg:"Your responses suggest minimal signs of depression right now. Keep nurturing the habits that support you."},
+        {max:9, label:"Mild", color:"#7cb342", msg:"Mild symptoms. Worth watching — gentle routines, sleep, and connection often help. Re-check in two weeks."},
+        {max:14, label:"Moderate", color:"#f0a04b", msg:"Moderate symptoms. This is a good time to talk to a counsellor or doctor about how you've been feeling."},
+        {max:19, label:"Moderately severe", color:"#ef6c4d", msg:"Moderately severe symptoms. Please consider reaching out to a mental-health professional soon."},
+        {max:27, label:"Severe", color:"#e2574c", msg:"Severe symptoms. You deserve support — please contact a professional or a helpline. You don't have to do this alone."}
+      ]
+    },
+    gad7: {
+      id:"gad7", icon:"🌀", title:"Anxiety", sub:"GAD-7 · 7 questions", max:21, options:OPT4,
+      period:"Over the last 2 weeks, how often have you been bothered by the following problems?",
+      questions:[
+        "Feeling nervous, anxious, or on edge",
+        "Not being able to stop or control worrying",
+        "Worrying too much about different things",
+        "Trouble relaxing",
+        "Being so restless that it's hard to sit still",
+        "Becoming easily annoyed or irritable",
+        "Feeling afraid as if something awful might happen"
+      ],
+      bands:[
+        {max:4, label:"Minimal", color:"#14a085", msg:"Minimal anxiety. You're managing well — keep it up."},
+        {max:9, label:"Mild", color:"#7cb342", msg:"Mild anxiety. Breathing exercises, movement, and limiting caffeine can help. Re-check in two weeks."},
+        {max:14, label:"Moderate", color:"#f0a04b", msg:"Moderate anxiety. Consider speaking with a professional about coping strategies."},
+        {max:21, label:"Severe", color:"#e2574c", msg:"Severe anxiety. Please consider reaching out to a mental-health professional for support."}
+      ]
+    },
+    who5: {
+      id:"who5", icon:"🌤️", title:"Wellbeing", sub:"WHO-5 · 5 questions", max:25, options:OPT5, percent:true,
+      period:"Over the last 2 weeks…",
+      questions:[
+        "I have felt cheerful and in good spirits",
+        "I have felt calm and relaxed",
+        "I have felt active and vigorous",
+        "I woke up feeling fresh and rested",
+        "My daily life has been filled with things that interest me"
+      ],
+      // higher = better; bands keyed on the 0-100 percentage
+      bands:[
+        {max:28, label:"Low wellbeing", color:"#e2574c", msg:"Low wellbeing. A score this low can be a sign of low mood — consider a deeper check or talking to someone you trust."},
+        {max:50, label:"Below average", color:"#f0a04b", msg:"Below-average wellbeing. Small daily joys, rest, and connection can lift this. Re-check in two weeks."},
+        {max:75, label:"Good", color:"#7cb342", msg:"Good wellbeing. You're in a healthy range — keep doing what works for you."},
+        {max:100, label:"Excellent", color:"#14a085", msg:"Excellent wellbeing. Wonderful — protect the habits keeping you here."}
+      ]
+    }
+  };
+
+  // ---------- reflective journal prompts ----------
+  const PROMPTS = [
+    "What is one thing that went well today, and why?",
+    "What's weighing on your mind right now? Name it without judging it.",
+    "What are three things you're grateful for today?",
+    "When did you feel most like yourself recently?",
+    "What's a worry you're carrying — and is it in your control?",
+    "What would you say to a friend feeling the way you feel now?",
+    "What drained your energy today? What restored it?",
+    "What's one small kind thing you can do for yourself tomorrow?",
+    "Describe a moment today you'd like to remember.",
+    "What emotion showed up the most today? Where did you feel it in your body?",
+    "What's something you're proud of, however small?",
+    "If today had a title, what would it be?",
+    "What do you need more of in your life right now?",
+    "What's a thought that kept repeating today? Is it true?",
+    "Who or what made you feel supported recently?",
+    "What boundary would help you feel calmer?",
+    "What's one thing you can let go of tonight?",
+    "How did you take care of your body today?",
+    "What are you looking forward to, even a little?",
+    "What would 'enough' look like for you this week?"
+  ];
+  const promptOfDay = () => PROMPTS[new Date().getDate() % PROMPTS.length];
+  let journalPromptIdx = new Date().getDate() % PROMPTS.length;
+
+  // ---------- assessment engine ----------
+  let activeAssess = null, assessAnswers = [];
+
+  function bandFor(cfg, value){ // value = total, or percent for who5
+    const v = cfg.percent ? Math.round((value/cfg.max)*100) : value;
+    for (const b of cfg.bands) if (v <= b.max) return b;
+    return cfg.bands[cfg.bands.length-1];
+  }
+
+  function renderAssessChooser(){
+    document.getElementById('assessRunner').style.display='none';
+    document.getElementById('assessResult').style.display='none';
+    const wrap = document.getElementById('assessChooser');
+    wrap.style.display='block';
+    wrap.innerHTML = Object.values(ASSESS).map(c=>{
+      const hist = db.assessments[c.id]||[];
+      const last = hist[hist.length-1];
+      const lastTxt = last ? (c.percent ? Math.round((last.total/c.max)*100)+'%' : last.total+'/'+c.max) : '–';
+      return `<button class="assess-opt" data-assess="${c.id}">
+        <div class="ao-ic">${c.icon}</div>
+        <div class="ao-body"><div class="ao-title">${c.title}</div><div class="ao-sub">${c.sub}</div></div>
+        <div class="ao-last">${lastTxt}</div>
+      </button>`;
+    }).join('');
+    wrap.querySelectorAll('[data-assess]').forEach(b=>b.addEventListener('click',()=>startAssess(b.getAttribute('data-assess'))));
+  }
+
+  function startAssess(id){
+    activeAssess = ASSESS[id];
+    assessAnswers = new Array(activeAssess.questions.length).fill(null);
+    document.getElementById('assessChooser').style.display='none';
+    document.getElementById('assessResult').style.display='none';
+    const r = document.getElementById('assessRunner');
+    r.style.display='block';
+    r.innerHTML =
+      `<div class="q-period">${activeAssess.icon} ${activeAssess.period}</div>` +
+      activeAssess.questions.map((q,i)=>`
+        <div class="q-block" data-qi="${i}">
+          <div class="qn">Q${i+1} / ${activeAssess.questions.length}</div>
+          <div class="qt">${q}</div>
+          <div class="q-opts">${activeAssess.options.map(o=>`<button class="q-opt" data-v="${o.value}">${o.label}</button>`).join('')}</div>
+        </div>`).join('') +
+      `<button class="btn btn-brand" id="assessSubmit" disabled>See my result</button>
+       <div style="height:10px"></div>
+       <button class="btn btn-ghost" id="assessCancel">Cancel</button>`;
+    r.querySelectorAll('.q-block').forEach(blk=>{
+      const qi = +blk.getAttribute('data-qi');
+      blk.querySelectorAll('.q-opt').forEach(o=>{
+        o.addEventListener('click',()=>{
+          assessAnswers[qi] = +o.getAttribute('data-v');
+          blk.querySelectorAll('.q-opt').forEach(x=>x.classList.remove('sel'));
+          o.classList.add('sel');
+          document.getElementById('assessSubmit').disabled = assessAnswers.includes(null);
+        });
+      });
+    });
+    document.getElementById('assessSubmit').addEventListener('click', submitAssess);
+    document.getElementById('assessCancel').addEventListener('click', renderAssessChooser);
+    window.scrollTo(0,0);
+  }
+
+  function submitAssess(){
+    if (assessAnswers.includes(null)) return;
+    const cfg = activeAssess;
+    const total = assessAnswers.reduce((a,b)=>a+b,0);
+    const band = bandFor(cfg, total);
+    const crisis = (cfg.id==='phq9' && assessAnswers[cfg.crisisQ] >= 1) || (!cfg.percent && total>=20) ;
+    db.assessments[cfg.id].push({ date: Date.now(), total, band: band.label });
+    save(db);
+    showAssessResult(cfg, total, band, crisis);
+  }
+
+  function showAssessResult(cfg, total, band, crisis){
+    document.getElementById('assessRunner').style.display='none';
+    const display = cfg.percent ? Math.round((total/cfg.max)*100) : total;
+    const max = cfg.percent ? 100 : cfg.max;
+    const pct = cfg.percent ? display : Math.round((total/cfg.max)*100);
+    const el = document.getElementById('assessResult');
+    el.style.display='block';
+    el.innerHTML = `
+      <div class="card" style="text-align:center">
+        <div class="score-hero">
+          <span class="score-num" style="color:${band.color}">${display}</span><span class="score-max">/${max}</span>
+        </div>
+        <span class="score-band" style="background:${band.color}22;color:${band.color}">${band.label}</span>
+        <div class="score-bar"><i style="width:${pct}%;background:${band.color}"></i></div>
+        <div class="score-scale"><span>${cfg.percent?'Low':'0'}</span><span>${cfg.percent?'High':cfg.max}</span></div>
+        <p class="result-msg" style="margin-top:14px">${band.msg}</p>
+        ${crisis ? crisisCard() : ''}
+        <p class="disclaimer-sm">${t('assessDisclaimer')}</p>
+      </div>
+      <button class="btn btn-brand" id="assessDone">Done</button>
+      <div style="height:10px"></div>
+      <button class="btn btn-ghost" id="assessAgain">Take another check</button>`;
+    document.getElementById('assessDone').addEventListener('click',()=>go('home'));
+    document.getElementById('assessAgain').addEventListener('click', renderAssessChooser);
+    window.scrollTo(0,0);
+  }
 
   function applyI18n(){
     document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -619,10 +916,26 @@
       ? ['“आप जितना सोचते हैं उससे बेहतर कर रहे हैं।”','“एक समय में एक साँस।”','“आपकी भावनाएँ मान्य हैं।”','“आज के लिए, बस इतना काफ़ी है।”','“स्वयं के प्रति कोमल रहें।”']
       : ['“You are doing better than you think.”','“One breath at a time.”','“Your feelings are valid.”','“For today, this is enough.”','“Be gentle with yourself.”','“Progress, not perfection.”'];
     document.getElementById('affirmation').textContent = affirms[new Date().getDate() % affirms.length];
+
+    // home: last assessment scores
+    const hs = document.getElementById('homeScores');
+    hs.innerHTML = Object.values(ASSESS).map(c=>{
+      const hist = db.assessments[c.id]||[]; const last = hist[hist.length-1];
+      const val = last ? (c.percent ? Math.round((last.total/c.max)*100)+'%' : last.total) : '–';
+      const col = last ? bandFor(c, last.total).color : 'var(--text-faint)';
+      return `<div class="mini-score"><div class="mv" style="color:${col}">${val}</div><div class="ml">${c.title}</div></div>`;
+    }).join('');
+
+    // home: today's reflection
+    document.getElementById('homeReflect').textContent = promptOfDay();
   }
 
   // ---------- journal ----------
+  function renderJournalPrompt(){
+    document.getElementById('jPrompt').textContent = PROMPTS[journalPromptIdx];
+  }
   function renderJournal(){
+    renderJournalPrompt();
     const list=document.getElementById('journalList');
     if(!db.journal.length){ list.innerHTML=`<div class="empty"><span class="em">📔</span>${t('noentries')}</div>`; return; }
     list.innerHTML = db.journal.slice().reverse().map(j=>`
@@ -645,21 +958,37 @@
   function renderInsights(){
     const body=document.getElementById('insightsBody');
     const dates=Object.keys(db.entries).sort();
-    if(!dates.length){ body.innerHTML=`<div class="card"><div class="empty"><span class="em">📈</span>${t('nodata')}</div></div>`; return; }
-    const metrics=[['mood','💚',t('qmood')],['sleep','😴',t('qsleep')],['energy','⚡',t('qenergy')],['stress','🧘',t('qstress')]];
+    const hasAssess = Object.values(ASSESS).some(c=>(db.assessments[c.id]||[]).length);
+    if(!dates.length && !hasAssess){ body.innerHTML=`<div class="card"><div class="empty"><span class="em">📈</span>${t('nodata')}</div></div>`; return; }
     let html='';
-    // averages card
-    html+='<div class="card"><div class="row">';
-    metrics.forEach(([k,ic,nm])=>{
-      const avg=(dates.reduce((a,d)=>a+db.entries[d][k],0)/dates.length);
-      html+=`<div style="text-align:center"><div style="font-size:1.5rem">${ic}</div><div style="font-family:Poppins;font-weight:700;color:var(--brand);font-size:1.2rem">${avg.toFixed(1)}</div><div class="faint">${nm}</div></div>`;
+
+    if(dates.length){
+      const metrics=[['mood','💚',t('qmood')],['sleep','😴',t('qsleep')],['energy','⚡',t('qenergy')],['stress','🧘',t('qstress')]];
+      html+='<div class="card"><div class="row">';
+      metrics.forEach(([k,ic,nm])=>{
+        const avg=(dates.reduce((a,d)=>a+db.entries[d][k],0)/dates.length);
+        html+=`<div style="text-align:center"><div style="font-size:1.5rem">${ic}</div><div style="font-family:Poppins;font-weight:700;color:var(--brand);font-size:1.2rem">${avg.toFixed(1)}</div><div class="faint">${nm}</div></div>`;
+      });
+      html+='</div></div>';
+      const recent=dates.slice(-14);
+      html+='<div class="section-title"><span>'+ (L==='hi'?'कल्याण रुझान':'Wellness trend') +'</span></div><div class="card"><div class="spark" style="height:120px">';
+      html+=recent.map(d=>{ const v=score(db.entries[d]); return `<div class="bar" style="height:${Math.max(8,v)}%"><span>${new Date(d).getDate()}</span></div>`; }).join('');
+      html+='</div><div style="height:18px"></div></div>';
+    }
+
+    // assessment history
+    Object.values(ASSESS).forEach(c=>{
+      const hist=db.assessments[c.id]||[]; if(!hist.length) return;
+      html+=`<div class="section-title"><span>${c.icon} ${c.title} (${c.sub.split(' ·')[0]})</span></div><div class="card">`;
+      hist.slice(-8).reverse().forEach(h=>{
+        const b=bandFor(c,h.total);
+        const val=c.percent?Math.round((h.total/c.max)*100)+'%':h.total+'/'+c.max;
+        const d=new Date(h.date).toLocaleDateString(L==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short'});
+        html+=`<div class="set-row"><div class="label" style="font-weight:600">${d}<small style="color:${b.color}">${h.band}</small></div><div style="font-family:Poppins;font-weight:700;color:${b.color}">${val}</div></div>`;
+      });
+      html+='</div>';
     });
-    html+='</div></div>';
-    // wellness over time (last 14)
-    const recent=dates.slice(-14);
-    html+='<div class="section-title"><span>'+ (L==='hi'?'कल्याण रुझान':'Wellness trend') +'</span></div><div class="card"><div class="spark" style="height:120px">';
-    html+=recent.map(d=>{ const v=score(db.entries[d]); return `<div class="bar" style="height:${Math.max(8,v)}%"><span>${new Date(d).getDate()}</span></div>`; }).join('');
-    html+='</div><div style="height:18px"></div></div>';
+
     body.innerHTML=html;
   }
 
@@ -673,6 +1002,7 @@
     if(view==='checkin') renderCheckin();
     if(view==='journal') renderJournal();
     if(view==='insights') renderInsights();
+    if(view==='assess') renderAssessChooser();
   }
 
   // ---------- misc ----------
@@ -698,6 +1028,7 @@
   });
   document.getElementById('saveCheckin').addEventListener('click', saveCheckin);
   document.getElementById('saveJournal').addEventListener('click', saveJournal);
+  document.getElementById('newPrompt').addEventListener('click', ()=>{ journalPromptIdx=(journalPromptIdx+1)%PROMPTS.length; renderJournalPrompt(); });
   document.getElementById('themeBtn').addEventListener('click', ()=> setTheme(db.settings.theme==='dark'?'light':'dark'));
   document.getElementById('themeSeg').addEventListener('click', e=>{ const b=e.target.closest('[data-theme-set]'); if(b) setTheme(b.getAttribute('data-theme-set')); });
   document.getElementById('langSeg').addEventListener('click', e=>{ const b=e.target.closest('[data-lang]'); if(b) setLang(b.getAttribute('data-lang')); });
@@ -736,11 +1067,11 @@
   document.getElementById('importBtn').addEventListener('click', ()=> document.getElementById('importFile').click());
   document.getElementById('importFile').addEventListener('change', e=>{
     const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-    r.onload=()=>{ try{ const d=JSON.parse(r.result); db={ entries:d.entries||{}, journal:d.journal||[], settings:Object.assign(db.settings,d.settings||{}) }; save(db); L=db.settings.lang||'en'; applyI18n(); setTheme(db.settings.theme||'light'); document.getElementById('setName').value=db.settings.name||''; go('home'); toast(t('imported')); }catch(err){ toast('Invalid file'); } };
+    r.onload=()=>{ try{ const d=JSON.parse(r.result); db={ entries:d.entries||{}, journal:d.journal||[], assessments:d.assessments||{phq9:[],gad7:[],who5:[]}, settings:Object.assign(db.settings,d.settings||{}) }; save(db); L=db.settings.lang||'en'; applyI18n(); setTheme(db.settings.theme||'light'); document.getElementById('setName').value=db.settings.name||''; go('home'); toast(t('imported')); }catch(err){ toast('Invalid file'); } };
     r.readAsText(f);
   });
   document.getElementById('deleteBtn').addEventListener('click', ()=>{
-    if(confirm(t('deleteConfirm'))){ localStorage.removeItem(KEY); db={entries:{},journal:[],settings:{name:'',lang:L,theme:db.settings.theme}}; save(db); document.getElementById('setName').value=''; go('home'); }
+    if(confirm(t('deleteConfirm'))){ localStorage.removeItem(KEY); db={entries:{},journal:[],assessments:{phq9:[],gad7:[],who5:[]},settings:{name:'',lang:L,theme:db.settings.theme}}; save(db); document.getElementById('setName').value=''; go('home'); }
   });
 
   // ---------- init ----------
