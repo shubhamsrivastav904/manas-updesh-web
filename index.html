@@ -9,6 +9,8 @@
 <title>Manas Updesh — Your Daily Mental Wellness Companion</title>
 <meta name="description" content="Manas Updesh: a private, free daily mental-wellness companion. Track your mood, sleep, energy and stress, journal your thoughts, and see your progress. Your data stays on your device." />
 
+<link rel="canonical" href="https://manasupdesh.netlify.app/" />
+
 <!-- PWA / install -->
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="logo.png" />
@@ -352,6 +354,16 @@
       <div class="faint" style="text-align:center;margin-top:24px" id="sparkEmpty"></div>
     </div>
 
+    <div class="card check-card" data-go="weekly">
+      <div class="check-row">
+        <div>
+          <h3 class="h" data-i18n="wkTitle">Your week in review 📒</h3>
+          <p class="subtle" data-i18n="wkSub">What your last 7 days say about you.</p>
+        </div>
+        <div class="check-arrow">→</div>
+      </div>
+    </div>
+
     <div class="card check-card" data-go="assess">
       <div class="check-row">
         <div>
@@ -437,6 +449,15 @@
     <div id="assessChooser" style="margin-top:16px;"></div>
     <div id="assessRunner" style="display:none;margin-top:16px;"></div>
     <div id="assessResult" style="display:none;margin-top:16px;"></div>
+    <div style="height:8px"></div>
+    <button class="btn btn-ghost" data-go="home" data-i18n="backhome">Back to home</button>
+  </section>
+
+  <!-- ============ WEEKLY REVIEW ============ -->
+  <section class="view" id="view-weekly">
+    <div class="greeting" data-i18n="wkTitle">Your week in review 📒</div>
+    <div class="subtle" id="wkRange"></div>
+    <div id="weeklyBody" style="margin-top:16px;"></div>
     <div style="height:8px"></div>
     <button class="btn btn-ghost" data-go="home" data-i18n="backhome">Back to home</button>
   </section>
@@ -648,6 +669,19 @@
       deleteConfirm:"Delete ALL your data permanently? This cannot be undone.",
       imported:"Data imported ✓", exported:"Backup downloaded ✓",
       aboutText:"Manas Updesh is a private wellness companion. All your data is stored only on this device, in your browser — it is never sent to any server. Clearing your browser data will erase it, so use Export for backups. This app is a self-help tool and is NOT a substitute for professional medical advice, diagnosis, or treatment. If you are struggling, please consult a qualified mental-health professional.",
+      wkTitle:"Your week in review 📒",
+      wkSub:"What your last 7 days say about you.",
+      wkAvgLabel:"Average wellness this week",
+      wkUp:"Up {n} points from last week 📈",
+      wkDown:"Down {n} points from last week — be gentle with yourself 💙",
+      wkSame:"Steady compared to last week",
+      wkBest:"Your best day was {day} 🌟",
+      wkInsights:"Your patterns",
+      wkSleepInsight:"On days you slept well, your mood averaged {a}/5 — vs {b}/5 after poor sleep 😴",
+      wkCalmInsight:"On calmer days, your mood averaged {a}/5 — vs {b}/5 on stressed days 🧘",
+      wkNotEnough:"Check in on a few more days to unlock your weekly review.",
+      wkMoreData:"Keep checking in daily — your patterns appear once there's more data 🌱",
+      wkJournal:"Journal entries",
       shareQuote:"Share this 🌿",
       shareApp:"Share Manas Updesh",
       spreadTitle:"Help someone who needs this 🌱",
@@ -728,6 +762,19 @@
       deleteConfirm:"सारा डेटा स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
       imported:"डेटा आयात हुआ ✓", exported:"बैकअप डाउनलोड हुआ ✓",
       aboutText:"मानस उपदेश एक निजी कल्याण साथी है। आपका सारा डेटा केवल इसी डिवाइस पर, आपके ब्राउज़र में संग्रहीत होता है — यह कभी किसी सर्वर पर नहीं भेजा जाता। ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा, इसलिए बैकअप के लिए निर्यात का उपयोग करें। यह ऐप एक स्व-सहायता उपकरण है और पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है। यदि आप संघर्ष कर रहे हैं, तो कृपया योग्य मानसिक-स्वास्थ्य विशेषज्ञ से परामर्श करें।",
+      wkTitle:"आपके सप्ताह की समीक्षा 📒",
+      wkSub:"आपके पिछले 7 दिन आपके बारे में क्या कहते हैं।",
+      wkAvgLabel:"इस सप्ताह औसत कल्याण",
+      wkUp:"पिछले सप्ताह से {n} अंक ऊपर 📈",
+      wkDown:"पिछले सप्ताह से {n} अंक नीचे — स्वयं के प्रति कोमल रहें 💙",
+      wkSame:"पिछले सप्ताह जैसा ही",
+      wkBest:"आपका सबसे अच्छा दिन {day} था 🌟",
+      wkInsights:"आपके पैटर्न",
+      wkSleepInsight:"जिन दिनों आप अच्छा सोए, आपका मूड औसतन {a}/5 रहा — जबकि कम नींद के बाद {b}/5 😴",
+      wkCalmInsight:"शांत दिनों में आपका मूड औसतन {a}/5 रहा — जबकि तनाव भरे दिनों में {b}/5 🧘",
+      wkNotEnough:"अपनी साप्ताहिक समीक्षा देखने के लिए कुछ और दिनों में चेक-इन करें।",
+      wkMoreData:"रोज़ चेक-इन करते रहें — अधिक डेटा होने पर आपके पैटर्न दिखने लगते हैं 🌱",
+      wkJournal:"डायरी प्रविष्टियाँ",
       shareQuote:"इसे साझा करें 🌿",
       shareApp:"मानस उपदेश साझा करें",
       spreadTitle:"किसी ज़रूरतमंद की मदद करें 🌱",
@@ -1366,6 +1413,75 @@
     body.innerHTML=html;
   }
 
+  // ---------- weekly review ----------
+  function lastNDays(n, offset){ // array of date keys, ending `offset` days before today
+    const out=[]; const d=new Date(); d.setDate(d.getDate()-offset);
+    for(let i=n-1;i>=0;i--){ const x=new Date(d); x.setDate(d.getDate()-i); out.push(x.toISOString().slice(0,10)); }
+    return out;
+  }
+  function renderWeekly(){
+    const body=document.getElementById('weeklyBody');
+    const twKeys=lastNDays(7,0), lwKeys=lastNDays(7,7);
+    const tw=twKeys.map(k=>db.entries[k]).filter(Boolean);
+    const lw=lwKeys.map(k=>db.entries[k]).filter(Boolean);
+    const loc=L==='hi'?'hi-IN':'en-IN';
+    const fmt=k=>new Date(k).toLocaleDateString(loc,{day:'numeric',month:'short'});
+    document.getElementById('wkRange').textContent = fmt(twKeys[0])+' – '+fmt(twKeys[6]);
+
+    if(tw.length<2){
+      body.innerHTML=`<div class="card"><div class="empty"><span class="em">📒</span>${t('wkNotEnough')}</div></div>
+        <button class="btn btn-brand" data-go="checkin">${t('dailycheckin')}</button>`;
+      return;
+    }
+
+    const avg=a=>a.reduce((s,e)=>s+score(e),0)/a.length;
+    const twAvg=Math.round(avg(tw));
+    let delta='';
+    if(lw.length>=2){
+      const d=twAvg-Math.round(avg(lw));
+      delta = d===0 ? t('wkSame') : (d>0? t('wkUp') : t('wkDown')).replace('{n}', Math.abs(d));
+    }
+
+    // best day this week
+    let bestK=null, bestV=-1;
+    twKeys.forEach(k=>{ const e=db.entries[k]; if(e && score(e)>bestV){ bestV=score(e); bestK=k; } });
+    const bestDay=bestK? new Date(bestK).toLocaleDateString(loc,{weekday:'long'}) : null;
+
+    // pattern insights over the last 14 days (needs enough days on both sides)
+    const all14=lastNDays(14,0).map(k=>db.entries[k]).filter(Boolean);
+    const insights=[];
+    function patt(field, key){
+      const good=all14.filter(e=>e[field]>=4), low=all14.filter(e=>e[field]<=3);
+      if(good.length>=2 && low.length>=2){
+        const gm=good.reduce((s,e)=>s+e.mood,0)/good.length;
+        const bm=low.reduce((s,e)=>s+e.mood,0)/low.length;
+        if(gm-bm>=0.5) insights.push(t(key).replace('{a}',gm.toFixed(1)).replace('{b}',bm.toFixed(1)));
+      }
+    }
+    patt('sleep','wkSleepInsight');
+    patt('stress','wkCalmInsight');
+
+    // journal + assessment activity this week
+    const weekStart=new Date(); weekStart.setDate(weekStart.getDate()-6); weekStart.setHours(0,0,0,0);
+    const jCount=db.journal.filter(j=>j.date>=weekStart.getTime()).length;
+
+    body.innerHTML=`
+      <div class="card" style="text-align:center">
+        <div class="score-hero"><span class="score-num" style="color:var(--brand)">${twAvg}</span><span class="score-max">/100</span></div>
+        <span class="score-band" style="background:var(--brand-soft);color:var(--brand)">${t('wkAvgLabel')}</span>
+        ${delta?`<p class="result-msg" style="margin-top:12px">${delta}</p>`:''}
+      </div>
+      <div class="row" style="margin:0 0 16px">
+        <div class="stat"><div class="big">${tw.length}</div><div class="lbl">${t('checkins')}</div></div>
+        <div class="stat"><div class="big">${jCount}</div><div class="lbl">${t('wkJournal')}</div></div>
+        <div class="stat"><div class="big">${computeStreak()}</div><div class="lbl">${t('streak')}</div></div>
+      </div>
+      ${bestDay?`<div class="card" style="text-align:center"><div style="font-size:1.6rem">🌟</div><p class="result-msg">${t('wkBest').replace('{day}',bestDay)}</p></div>`:''}
+      ${insights.length
+        ? `<div class="section-title"><span>${t('wkInsights')}</span></div>`+insights.map(i=>`<div class="card">💡 ${i}</div>`).join('')
+        : `<div class="card"><p class="subtle" style="text-align:center">${t('wkMoreData')}</p></div>`}`;
+  }
+
   // ---------- navigation ----------
   function go(view){
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -1379,6 +1495,7 @@
     if(view==='insights') renderInsights();
     if(view==='assess') renderAssessChooser();
     if(view==='tools') renderToolsChooser();
+    if(view==='weekly') renderWeekly();
   }
 
   // ---------- misc ----------
@@ -1569,6 +1686,14 @@
   document.getElementById('setName').value = db.settings.name||'';
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on', b.getAttribute('data-lang')===L));
   renderHome();
+
+  // deep links (used by the SEO landing pages): open the right screen directly
+  const hash=(location.hash||'').replace('#','');
+  if(hash==='depression-test'){ go('assess'); startAssess('phq9'); }
+  else if(hash==='anxiety-test'){ go('assess'); startAssess('gad7'); }
+  else if(hash==='wellbeing-test'){ go('assess'); startAssess('who5'); }
+  else if(['assess','tools','journal','insights','weekly','checkin'].includes(hash)) go(hash);
+
   if (!db.settings.onboarded) showOnboarding();
 })();
 </script>
